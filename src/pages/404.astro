@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | FasstPay"
+  description="The page you requested could not be found on FasstPay."
+  canonicalPath="/404"
+>
+  <section class="bg-hero-glow py-24 sm:py-32">
+    <Container>
+      <div class="mx-auto max-w-lg text-center space-y-5">
+        <p class="text-sm font-bold uppercase tracking-[0.14em] text-[#2563EB]">404</p>
+        <h1 class="text-3xl font-bold text-[#172B4D] sm:text-4xl">Page not found</h1>
+        <p class="text-[0.98rem] leading-relaxed text-[#64748B]">
+          The page you are looking for may have moved or does not exist. Head back to the FasstPay EMI Locker homepage or explore our main sections.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <Button href="/" variant="primary" size="md">Back to Home</Button>
+          <Button href="/emi-locker" variant="outline" size="md">Explore EMI Locker</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

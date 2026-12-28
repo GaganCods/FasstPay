@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Section from '../components/Section.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { COMPANY_INFO, APP_CONFIG } from '../lib/config';
+---
+
+<BaseLayout
+  title="About FasstPay — Operated by Anika Technology Private Limited"
+  description="Learn about FasstPay and Anika Technology Private Limited, the company behind the FasstPay EMI Locker platform."
+  canonicalPath="/about"
+>
+  <!-- Hero -->
+  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-16 sm:pt-12 sm:pb-20">
+    <Container>
+      <Breadcrumb items={[{ label: 'About FasstPay' }]} />
+      <div class="max-w-3xl space-y-5">
+        <Badge tone="blue">About FasstPay</Badge>
+        <h1 class="text-[clamp(2.2rem,4.6vw,3.5rem)] font-bold leading-[1.08] text-[#172B4D]">
+          Building a Clearer Digital EMI Locker Experience.
+        </h1>
+        <p class="text-[1.06rem] leading-[1.68] text-[#64748B] max-w-[60ch]">
+          FasstPay is a technology-driven EMI Locker platform operated by {COMPANY_INFO.LEGAL_NAME}. Our goal is simple: make purchase organization, EMI reminders, and supported device management easier to understand and access.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Brand Intro & Background -->
+  <Section tone="white" spacing="lg">
+    <Container>
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-6 space-y-5" data-reveal>
+          <SectionHeading
+            eyebrow="Company Background"
+            title="Focused on Practical Technology."
+          />
+          <p class="text-[0.98rem] leading-[1.7] text-[#64748B]">
+            Incorporated on {COMPANY_INFO.INCORPORATION_DATE} under the Companies Act, 2013, {COMPANY_INFO.LEGAL_NAME} operates FasstPay from Greater Noida, Uttar Pradesh.
+          </p>
+          <p class="text-[0.98rem] leading-[1.7] text-[#64748B]">
+            Rather than burying customers and retail partners under confusing technical descriptions, we build straightforward tools centered around the FasstPay EMI Locker workflow — helping keep purchase records, upcoming reminders, and compatible device controls structured in one place.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5" data-reveal>
+          <div class="rounded-2xl border border-[#E2E8F0] bg-[#F6F9FF] p-7 space-y-3">
+            <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#2563EB]">
+              Our Mission
+            </span>
+            <h2 class="text-xl font-bold text-[#172B4D]">
+              Make EMI organization simpler and more transparent.
+            </h2>
+            <p class="text-sm leading-[1.68] text-[#64748B]">
+              Deliver clear, accessible digital tools that help users stay informed about their EMI journey and help participating retail partners manage supported device enrollments responsibly.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#E2E8F0] bg-white p-7 space-y-3">
+            <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#0D9488]">
+              Our Vision
+            </span>
+            <h2 class="text-xl font-bold text-[#172B4D]">
+              A dependable digital companion for installment purchases.
+            </h2>
+            <p class="text-sm leading-[1.68] text-[#64748B]">
+              Build a modern fintech software platform rooted in clear communication, realistic compatibility expectations, and responsive customer support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Why FasstPay Exists -->
+  <Section tone="soft" spacing="default" class="border-y border-[#E2E8F0]">
+    <Container>
+      <div class="mx-auto mb-10 max-w-2xl text-center" data-reveal>
+        <SectionHeading
+          align="center"
+          eyebrow="Purpose"
+          title="Why FasstPay Exists"
+          description="Installment purchases often involve manual follow-ups, misplaced slips, and uncertainty about next steps. FasstPay brings structure to that journey."
+        />
+      </div>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3" data-reveal>
+        {[
+          {
+            title: 'Product Clarity',
+            body: 'Present what EMI Locker does — and what depends on device compatibility — in plain, honest language.',
+          },
+          {
+            title: 'Connected Support',
+            body: 'Keep direct phone, email, and inquiry channels easy to reach for customers and retail partners alike.',
+          },
+          {
+            title: 'Digital Discipline',
+            body: 'Organize locker records, reminders, and supported management controls through a focused mobile experience.',
+          },
+        ].map((item) => (
+          <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6">
+            <h3 class="text-[1.06rem] font-bold text-[#172B4D] mb-2">{item.title}</h3>
+            <p class="text-sm leading-[1.65] text-[#64748B]">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Verified Company Information -->
+  <Section tone="white" spacing="lg">
+    <Container>
+      <div class="mx-auto max-w-4xl rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-soft sm:p-10" data-reveal>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between pb-6 border-b border-[#E2E8F0]">
+          <div>
+            <Badge tone="neutral">Verified Record</Badge>
+            <h2 class="mt-3 text-2xl font-bold text-[#172B4D]">Company Information</h2>
+          </div>
+          <Button href="/legal" variant="outline" size="sm">
+            View MCA Certificate
+          </Button>
+        </div>
+
+        <dl class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 text-sm">
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Legal Entity Name</dt>
+            <dd class="mt-1 font-semibold text-[#172B4D]">{COMPANY_INFO.LEGAL_NAME}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Brand / Platform</dt>
+            <dd class="mt-1 font-semibold text-[#172B4D]">{APP_CONFIG.BRAND_NAME} — {APP_CONFIG.PRODUCT_NAME}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Corporate Identity Number (CIN)</dt>
+            <dd class="mt-1 font-mono font-semibold text-[#17366B]">{COMPANY_INFO.CIN}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Date of Incorporation</dt>
+            <dd class="mt-1 font-semibold text-[#172B4D]">{COMPANY_INFO.INCORPORATION_DATE}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Company Type</dt>
+            <dd class="mt-1 font-semibold text-[#172B4D]">{COMPANY_INFO.COMPANY_CLASS}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Registrar / Authority</dt>
+            <dd class="mt-1 font-semibold text-[#172B4D]">{COMPANY_INFO.RO_OFFICE}</dd>
+          </div>
+          <div class="sm:col-span-2">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Registered Office Address</dt>
+            <dd class="mt-1 font-medium text-[#172B4D] leading-relaxed">{COMPANY_INFO.MCA_ADDRESS}</dd>
+          </div>
+        </dl>
+      </div>
+    </Container>
+  </Section>
+
+  <CtaBanner
+    headline="Want to Speak With the FasstPay Team?"
+    description="Whether you are exploring EMI Locker or need support details, we are here to assist."
+    primaryLabel="Open EMI Locker"
+    primaryHref={APP_CONFIG.RETAILER_APP_URL}
+    primaryExternal={true}
+    secondaryLabel="Contact Us"
+    secondaryHref="/contact"
+  />
+</BaseLayout>

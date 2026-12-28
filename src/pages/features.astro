@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Section from '../components/Section.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import FeatureIcon from '../components/FeatureIcon.astro';
+import FeatureIllustration from '../components/FeatureIllustration.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { APP_CONFIG } from '../lib/config';
+import { FEATURES } from '../lib/data';
+---
+
+<BaseLayout
+  title="Features — EMI Locker & Device Management Capabilities | FasstPay"
+  description="Explore all seven FasstPay EMI Locker capabilities: Digital EMI Locker, Payment Reminders, Remote Device Access, Auto Device Lock, Location Tracking, SIM Tracking, and SMS Lock/Unlock."
+  canonicalPath="/features"
+>
+  <!-- Hero -->
+  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-14 sm:pt-12 sm:pb-18">
+    <Container>
+      <Breadcrumb items={[{ label: 'Features' }]} />
+      <div class="max-w-3xl space-y-5">
+        <Badge tone="blue">Product Capabilities</Badge>
+        <h1 class="text-[clamp(2.2rem,4.6vw,3.5rem)] font-bold leading-[1.08] text-[#172B4D]">
+          Practical Features Built Around Your EMI Locker.
+        </h1>
+        <p class="text-[1.05rem] leading-[1.68] text-[#64748B] max-w-[60ch]">
+          Discover the digital locker, reminder, and device management tools documented for FasstPay. Feature availability depends on application compatibility, permissions, and supported configurations.
+        </p>
+
+        <!-- Quick jump anchors -->
+        <nav aria-label="Jump to feature" class="flex flex-wrap gap-2 pt-2">
+          {FEATURES.map((f) => (
+            <a
+              href={`#${f.id}`}
+              class="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#475569] transition-colors hover:border-[#2563EB]/40 hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+            >
+              {f.shortTitle}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Alternating Feature Deep-Dives -->
+  <Section tone="white" spacing="lg">
+    <Container>
+      <div class="space-y-20 lg:space-y-28">
+        {FEATURES.map((feature, index) => {
+          const reversed = index % 2 === 1;
+          return (
+            <article
+              id={feature.id}
+              data-reveal
+              class="scroll-mt-24 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
+            >
+              <div class={`lg:col-span-6 space-y-5 ${reversed ? 'lg:order-2' : ''}`}>
+                <div class="flex items-center gap-3.5">
+                  <FeatureIcon icon={feature.icon} accent={feature.accent} size="lg" />
+                  <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#64748B]">
+                    Capability 0{index + 1}
+                  </span>
+                </div>
+
+                <h2 class="text-[clamp(1.65rem,3vw,2.25rem)] font-bold leading-tight text-[#172B4D]">
+                  {feature.title}
+                </h2>
+
+                <p class="text-[1rem] leading-[1.68] text-[#64748B]">
+                  {feature.detail}
+                </p>
+
+                <div class="pt-1">
+                  <h3 class="text-xs font-semibold uppercase tracking-[0.08em] text-[#17366B] mb-3">
+                    How It Helps
+                  </h3>
+                  <ul class="space-y-2.5">
+                    {feature.helps.map((point) => (
+                      <li class="flex items-start gap-2.5 text-sm leading-relaxed text-[#475569]">
+                        <span class="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-[#2563EB]">
+                          <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#64748B]">
+                  <strong class="font-semibold text-[#172B4D]">Compatibility:</strong>{' '}
+                  {feature.compatibilityNote}
+                </p>
+
+                <div class="pt-1 flex flex-wrap gap-3">
+                  <Button href="/contact?topic=EMI%20Locker%20Features" variant="outline" size="sm">
+                    Ask About Compatibility
+                  </Button>
+                  {index === 0 && (
+                    <Button href={APP_CONFIG.RETAILER_APP_URL} external={true} variant="primary" size="sm">
+                      Open EMI Locker
+                    </Button>
+                  )}
+                </div>
+              </div>
+
+              <div class={`lg:col-span-6 ${reversed ? 'lg:order-1' : ''}`}>
+                <FeatureIllustration featureId={feature.id} />
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </Container>
+  </Section>
+
+  <CtaBanner
+    headline="Explore FasstPay EMI Locker in Practice"
+    description="Open the official Retailer app on Google Play or speak with our team to understand compatibility for your devices."
+  />
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+interface Props {
+  id?: string;
+  tone?: 'white' | 'soft' | 'alt';
+  spacing?: 'default' | 'compact' | 'lg';
+  class?: string;
+}
+
+const { id, tone = 'white', spacing = 'default', class: className = '' } = Astro.props;
+
+const toneClass = {
+  white: 'bg-white',
+  soft: 'bg-[#F6F9FF]',
+  alt: 'bg-soft-canvas',
+}[tone];
+
+const spacingClass = {
+  compact: 'py-14 sm:py-16 lg:py-20',
+  default: 'py-16 sm:py-20 lg:py-24',
+  lg: 'py-20 sm:py-24 lg:py-28',
+}[spacing];
+---
+
+<section id={id} class={`${toneClass} ${spacingClass} ${className}`}>
+  <slot />
+</section>

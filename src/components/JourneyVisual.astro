@@ -1,0 +1,102 @@
+---
+interface Props {
+  type: 'choose' | 'lock' | 'verify' | 'manage';
+}
+
+const { type } = Astro.props;
+---
+
+<div class="rounded-3xl border border-[#E2E8F0] bg-[#F6F9FF] p-6 sm:p-8">
+  {type === 'choose' && (
+    <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+      {[
+        { label: 'Mobiles', sub: 'Smartphones & tablets', tone: 'bg-[#EFF6FF] text-[#2563EB]' },
+        { label: 'Electronics', sub: 'Laptops & home tech', tone: 'bg-[#F0F9FF] text-[#0284C7]' },
+        { label: 'Cameras', sub: 'Gear & accessories', tone: 'bg-[#F0FDFA] text-[#0D9488]' },
+        { label: 'Furniture', sub: 'Home & living', tone: 'bg-[#EEF2F9] text-[#17366B]' },
+      ].map((c) => (
+        <div class="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-soft">
+          <span class={`inline-block rounded-lg px-2 py-1 text-[0.65rem] font-semibold ${c.tone}`}>
+            Category
+          </span>
+          <p class="mt-2.5 text-sm font-bold text-[#172B4D]">{c.label}</p>
+          <p class="mt-0.5 text-[0.7rem] text-[#64748B]">{c.sub}</p>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {type === 'lock' && (
+    <div class="max-w-sm mx-auto rounded-2xl bg-[#17366B] p-6 text-white shadow-soft">
+      <div class="flex items-center justify-between">
+        <span class="rounded-md bg-white/12 px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-wider text-[#38BDF8]">
+          Digital Locker Created
+        </span>
+        <svg class="h-5 w-5 text-[#14B8A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2.5" />
+          <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+        </svg>
+      </div>
+      <p class="mt-4 text-lg font-bold">Product Record Organized</p>
+      <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+        Your selected purchase is linked inside the supported EMI Locker setup along with applicable device controls.
+      </p>
+      <div class="mt-5 h-2 w-full rounded-full bg-white/15 overflow-hidden">
+        <div class="h-full w-1/2 rounded-full bg-[#38BDF8]" />
+      </div>
+    </div>
+  )}
+
+  {type === 'verify' && (
+    <div class="max-w-sm mx-auto rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-soft space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+        Verification Checklist
+      </p>
+      {[
+        { label: 'Share requested details', state: 'Step A' },
+        { label: 'Review applicable terms', state: 'Step B' },
+        { label: 'Partner confirmation', state: 'Step C' },
+      ].map((item) => (
+        <div class="flex items-center justify-between rounded-xl bg-[#F6F9FF] px-3.5 py-3">
+          <span class="flex items-center gap-2.5 text-xs font-semibold text-[#172B4D]">
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#CCFBF1] text-[#0F766E]">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            {item.label}
+          </span>
+          <span class="text-[0.66rem] font-semibold text-[#64748B]">{item.state}</span>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {type === 'manage' && (
+    <div class="max-w-sm mx-auto space-y-3">
+      <div class="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-soft flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-[#0D9488]">Payment Reminder</p>
+          <p class="text-sm font-bold text-[#172B4D]">Stay on schedule</p>
+        </div>
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0FDFA] text-[#0D9488]">
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 8.5-3 8.5h18s-3-1.5-3-8.5" />
+            <path d="M10.3 20a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+        </span>
+      </div>
+      <div class="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-soft flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-[#2563EB]">Device Management</p>
+          <p class="text-sm font-bold text-[#172B4D]">Supported features ready</p>
+        </div>
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l7.5 3.2v5.4c0 4.6-3.1 8.4-7.5 9.6-4.4-1.2-7.5-5-7.5-9.6V6.2L12 3z" />
+          </svg>
+        </span>
+      </div>
+    </div>
+  )}
+</div>

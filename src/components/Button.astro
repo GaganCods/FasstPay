@@ -1,0 +1,67 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'outline' | 'white' | 'ghost-white';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  external?: boolean;
+  class?: string;
+  type?: 'button' | 'submit' | 'reset';
+  id?: string;
+  ariaLabel?: string;
+  download?: boolean | string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  external = false,
+  class: className = '',
+  type = 'button',
+  id,
+  ariaLabel,
+  download,
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] cursor-pointer whitespace-nowrap';
+
+const variants = {
+  primary:
+    'bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-[0_6px_18px_-6px_rgba(37,99,235,0.55)] hover:shadow-[0_10px_22px_-8px_rgba(37,99,235,0.65)] active:translate-y-[1px]',
+  secondary:
+    'bg-[#17366B] text-white hover:bg-[#102750] shadow-[0_6px_18px_-8px_rgba(23,54,107,0.45)] active:translate-y-[1px]',
+  outline:
+    'bg-white text-[#172B4D] border border-[#E2E8F0] hover:border-[#2563EB]/40 hover:bg-[#F6F9FF] hover:text-[#2563EB]',
+  white:
+    'bg-white text-[#17366B] hover:bg-[#F6F9FF] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.2)]',
+  'ghost-white':
+    'bg-white/10 text-white border border-white/25 hover:bg-white/18 hover:border-white/40',
+}[variant];
+
+const sizes = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-5 py-2.5 text-sm',
+  lg: 'px-6 py-3.5 text-[0.95rem]',
+}[size];
+
+const classes = `${base} ${variants} ${sizes} ${className}`;
+---
+
+{href ? (
+  <a
+    id={id}
+    href={href}
+    class={classes}
+    aria-label={ariaLabel}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+    download={download}
+  >
+    <slot />
+  </a>
+) : (
+  <button id={id} type={type} class={classes} aria-label={ariaLabel}>
+    <slot />
+  </button>
+)}

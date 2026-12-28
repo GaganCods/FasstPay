@@ -1,0 +1,86 @@
+---
+import Container from './Container.astro';
+import Badge from './Badge.astro';
+import QrCodeCard from './QrCodeCard';
+import SmartphoneMockup from './SmartphoneMockup';
+import { APP_CONFIG } from '../lib/config';
+
+interface Props {
+  id?: string;
+  headline?: string;
+  description?: string;
+  compact?: boolean;
+}
+
+const {
+  id = 'app-download',
+  headline = 'Your EMI Locker Is Just a Tap Away.',
+  description = 'Explore the official FasstPay Retailer application on Google Play and discover a simpler way to organize your EMI journey.',
+  compact = false,
+} = Astro.props;
+---
+
+<section id={id} class={`bg-soft-canvas border-y border-[#E2E8F0] ${compact ? 'py-16 lg:py-20' : 'py-20 lg:py-24'}`}>
+  <Container>
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <!-- Text + Google Play + Dynamic QR -->
+      <div class="lg:col-span-7 space-y-6" data-reveal>
+        <Badge tone="teal">Official Android App</Badge>
+        <h2 class="text-[clamp(1.85rem,3.6vw,2.75rem)] font-bold leading-[1.12] text-[#172B4D] max-w-xl">
+          {headline}
+        </h2>
+        <p class="text-[1.02rem] leading-[1.68] text-[#64748B] max-w-lg">
+          {description}
+        </p>
+
+        <div class="flex flex-col items-start gap-6 pt-2 sm:flex-row sm:items-center">
+          <!-- Google Play Button -->
+          <div class="flex flex-col gap-3">
+            <a
+              href={APP_CONFIG.RETAILER_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3.5 rounded-2xl bg-[#17366B] px-5 py-3.5 text-white shadow-[0_10px_24px_-10px_rgba(23,54,107,0.5)] transition-all duration-200 hover:bg-[#102750] hover:-translate-y-[1px]"
+              aria-label="Get FasstPay Retailer App on Google Play"
+            >
+              <!-- Clean Google Play triangle SVG -->
+              <svg class="h-7 w-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3.6 2.6C3.2 2.9 3 3.5 3 4.2v15.6c0 .7.2 1.3.6 1.6l.1.1 8.8-8.8v-.2L3.7 2.5l-.1.1z" fill="#38BDF8" />
+                <path d="M15.4 15.6l-2.9-2.9v-.2l2.9-2.9.1.1 3.4 1.9c1 .6 1 1.5 0 2l-3.4 1.9-.1.1z" fill="#14B8A6" />
+                <path d="M15.5 15.5L12.5 12.5 3.6 21.4c.3.3.9.4 1.5 0l10.4-5.9z" fill="#2563EB" />
+                <path d="M15.5 9.5L5.1 3.6c-.6-.4-1.2-.3-1.5 0l8.9 8.9 3-3z" fill="#60A5FA" />
+              </svg>
+              <span class="flex flex-col leading-tight">
+                <span class="text-[0.65rem] font-medium uppercase tracking-wider text-slate-300">
+                  Get it on
+                </span>
+                <span class="text-[1.08rem] font-bold tracking-tight">Google Play</span>
+              </span>
+            </a>
+            <p class="text-xs text-[#64748B] max-w-[260px]">
+              Features depend on device compatibility, app version, and granted permissions.
+            </p>
+          </div>
+
+          <!-- Dynamic QR Code generated from RETAILER_APP_URL -->
+          <QrCodeCard
+            client:visible
+            url={APP_CONFIG.RETAILER_APP_URL}
+            label="Scan to download"
+            size={140}
+          />
+        </div>
+      </div>
+
+      <!-- Smartphone Mockup -->
+      <div class="lg:col-span-5" data-reveal>
+        <SmartphoneMockup
+          client:visible
+          showFloatingCards={false}
+          compact={true}
+          initialTab="reminders"
+        />
+      </div>
+    </div>
+  </Container>
+</section>

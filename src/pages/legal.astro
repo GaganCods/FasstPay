@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Section from '../components/Section.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import { COMPANY_INFO } from '../lib/config';
+---
+
+<BaseLayout
+  title="Legal & Incorporation Documentation | FasstPay"
+  description="Official company registration details and downloadable MCA Certificate of Incorporation for Anika Technology Private Limited (CIN U62011UW2026PTC253522)."
+  canonicalPath="/legal"
+>
+  <!-- Hero -->
+  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-14 sm:pt-12 sm:pb-16">
+    <Container>
+      <Breadcrumb items={[{ label: 'Legal' }]} />
+      <div class="max-w-3xl space-y-4">
+        <Badge tone="neutral">Official Documentation</Badge>
+        <h1 class="text-[clamp(2.2rem,4.6vw,3.4rem)] font-bold leading-[1.08] text-[#172B4D]">
+          Legal &amp; Company Registration
+        </h1>
+        <p class="text-[1.04rem] leading-[1.68] text-[#64748B]">
+          Access the verified Ministry of Corporate Affairs (MCA) Certificate of Incorporation for {COMPANY_INFO.LEGAL_NAME}, the operating entity behind FasstPay.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <Section tone="white" spacing="lg">
+    <Container>
+      <div class="mx-auto max-w-5xl space-y-10">
+        <!-- Verified Registration Summary -->
+        <div class="rounded-2xl border border-[#E2E8F0] bg-[#F6F9FF] p-6 sm:p-8">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div class="space-y-2">
+              <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[#2563EB]">
+                Certificate of Incorporation
+              </p>
+              <h2 class="text-2xl font-bold text-[#172B4D]">{COMPANY_INFO.LEGAL_NAME}</h2>
+              <p class="text-sm text-[#64748B]">
+                CIN: <strong class="font-mono text-[#17366B]">{COMPANY_INFO.CIN}</strong> · Incorporated on {COMPANY_INFO.INCORPORATION_DATE}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <Button
+                href={COMPANY_INFO.LEGAL_PDF_PATH}
+                download={COMPANY_INFO.LEGAL_PDF_FILENAME}
+                variant="primary"
+                size="md"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                <span>Download PDF</span>
+              </Button>
+              <Button
+                href={COMPANY_INFO.LEGAL_PDF_PATH}
+                external={true}
+                variant="outline"
+                size="md"
+              >
+                Open in New Tab
+              </Button>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-4 border-t border-[#DBEAFE] pt-5 text-sm sm:grid-cols-2">
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-[#64748B]">Registered Mailing Address (MCA Record)</span>
+              <span class="mt-1 block text-[#172B4D]">{COMPANY_INFO.MCA_ADDRESS}</span>
+            </div>
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-[#64748B]">Issuing Authority</span>
+              <span class="mt-1 block text-[#172B4D]">{COMPANY_INFO.RO_OFFICE}</span>
+            </div>
+          </div>
+
+          <p class="mt-5 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-xs leading-relaxed text-[#64748B]">
+            <strong class="font-semibold text-[#172B4D]">Note:</strong> As stated on the official MCA certificate, this document evidences incorporation of the company under the Companies Act, 2013. It is a Certificate of Incorporation — not a Privacy Policy, Terms &amp; Conditions agreement, or regulatory license. Registration status may be independently verified on{' '}
+            <a
+              href="https://www.mca.gov.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-[#2563EB] hover:underline"
+            >
+              mca.gov.in
+            </a>
+            .
+          </p>
+        </div>
+
+        <!-- Embedded PDF Preview -->
+        <div class="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-soft">
+          <div class="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3.5">
+            <span class="text-sm font-semibold text-[#172B4D]">
+              Document Preview — SPICE+ Part B / Certificate of Incorporation
+            </span>
+            <span class="text-xs text-[#64748B]">PDF · 1 page</span>
+          </div>
+          <div class="bg-[#EDF3FE] p-2 sm:p-4">
+            <iframe
+              src={COMPANY_INFO.LEGAL_PDF_PATH}
+              title="MCA Certificate of Incorporation for Anika Technology Private Limited"
+              class="h-[65vh] min-h-[460px] w-full rounded-xl border border-[#CBD5E1] bg-white"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Separate Policy Documents Status -->
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-2.5">
+            <Badge tone="neutral">Pending Publication</Badge>
+            <h3 class="text-lg font-bold text-[#172B4D]">Privacy Policy</h3>
+            <p class="text-sm leading-relaxed text-[#64748B]">
+              A dedicated Privacy Policy link will be published here once the approved legal document is provided. For privacy-related inquiries in the meantime, please contact{' '}
+              <a href={COMPANY_INFO.EMAIL_HREF} class="font-semibold text-[#2563EB] hover:underline">
+                {COMPANY_INFO.EMAIL}
+              </a>
+              .
+            </p>
+          </div>
+          <div class="rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-2.5">
+            <Badge tone="neutral">Pending Publication</Badge>
+            <h3 class="text-lg font-bold text-[#172B4D]">Terms &amp; Conditions</h3>
+            <p class="text-sm leading-relaxed text-[#64748B]">
+              A dedicated Terms &amp; Conditions link will be published here once the approved legal document is provided. For questions regarding applicable service terms, please contact{' '}
+              <a href="/contact" class="font-semibold text-[#2563EB] hover:underline">
+                FasstPay Support
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

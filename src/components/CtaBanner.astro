@@ -1,0 +1,66 @@
+---
+import Container from './Container.astro';
+import Button from './Button.astro';
+import { APP_CONFIG } from '../lib/config';
+
+interface Props {
+  headline?: string;
+  description?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  primaryExternal?: boolean;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  headline = 'Ready to Take Control of Your EMI Journey?',
+  description = 'Explore FasstPay EMI Locker and discover a simpler digital experience for organizing supported purchases and EMI reminders.',
+  primaryLabel = 'Open EMI Locker',
+  primaryHref = APP_CONFIG.RETAILER_APP_URL,
+  primaryExternal = true,
+  secondaryLabel = 'Contact Us',
+  secondaryHref = '/contact',
+} = Astro.props;
+---
+
+<section class="py-16 sm:py-20 bg-white">
+  <Container>
+    <div
+      data-reveal
+      class="bg-cta-surface relative overflow-hidden rounded-3xl px-6 py-12 text-center sm:px-12 sm:py-16 lg:px-20 lg:py-20"
+    >
+      <div class="relative z-10 mx-auto max-w-2xl space-y-5">
+        <h2 class="text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.12] text-white">
+          {headline}
+        </h2>
+        <p class="mx-auto max-w-xl text-[1.02rem] leading-[1.68] text-slate-200">
+          {description}
+        </p>
+        <div class="flex flex-col items-center justify-center gap-3 pt-3 sm:flex-row sm:gap-4">
+          <Button
+            href={primaryHref}
+            external={primaryExternal}
+            variant="white"
+            size="lg"
+            class="w-full sm:w-auto"
+          >
+            <span>{primaryLabel}</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </Button>
+          <Button
+            href={secondaryHref}
+            variant="ghost-white"
+            size="lg"
+            class="w-full sm:w-auto"
+          >
+            {secondaryLabel}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

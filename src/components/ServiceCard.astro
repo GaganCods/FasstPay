@@ -1,0 +1,44 @@
+---
+import type { CategoryItem } from '../lib/data';
+
+interface Props {
+  category: CategoryItem;
+  featured?: boolean;
+}
+
+const { category, featured = false } = Astro.props;
+---
+
+<a
+  href={category.ctaHref}
+  class={`shadow-card-hover group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white ${
+    featured ? 'sm:col-span-2 lg:col-span-1' : ''
+  }`}
+>
+  <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#F6F9FF]">
+    <img
+      src={category.image}
+      alt={category.imageAlt}
+      width="960"
+      height="720"
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+    />
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="text-[1.04rem] font-semibold text-[#172B4D] group-hover:text-[#2563EB] transition-colors">
+      {category.title}
+    </h3>
+    <p class="mt-1.5 text-[0.88rem] leading-[1.55] text-[#64748B] flex-1">
+      {category.description}
+    </p>
+    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB]">
+      <span>Learn more</span>
+      <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </span>
+  </div>
+</a>

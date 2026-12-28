@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Section from '../components/Section.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import StepCard from '../components/StepCard.astro';
+import JourneyVisual from '../components/JourneyVisual.astro';
+import AppDownloadSection from '../components/AppDownloadSection.astro';
+import FaqAccordion from '../components/FaqAccordion';
+import { JOURNEY_STEPS, JOURNEY_FAQS } from '../lib/data';
+---
+
+<BaseLayout
+  title="How It Works — Your FasstPay EMI Locker Journey"
+  description="Follow the four-step FasstPay EMI Locker journey — from choosing a supported product to completing verification and managing reminders inside the app."
+  canonicalPath="/how-it-works"
+>
+  <!-- Hero -->
+  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-16 sm:pt-12 sm:pb-20">
+    <Container>
+      <Breadcrumb items={[{ label: 'How It Works' }]} />
+      <div class="max-w-3xl space-y-5">
+        <Badge tone="teal">Customer Journey</Badge>
+        <h1 class="text-[clamp(2.2rem,4.6vw,3.5rem)] font-bold leading-[1.08] text-[#172B4D]">
+          From Choosing a Product to Staying in Control.
+        </h1>
+        <p class="text-[1.06rem] leading-[1.68] text-[#64748B] max-w-[60ch]">
+          No technical jargon or hidden steps. Here is a clear walkthrough of how the FasstPay EMI Locker experience works from start to ongoing management.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <Button href="#step-by-step" variant="primary" size="lg">
+            Explore Each Step
+          </Button>
+          <Button href="/contact" variant="outline" size="lg">
+            Ask a Question
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Four-Step Overview Timeline -->
+  <Section tone="white" spacing="default" class="border-b border-[#E2E8F0]">
+    <Container>
+      <div class="grid grid-cols-1 gap-2 lg:grid-cols-4 lg:gap-8" data-reveal>
+        {JOURNEY_STEPS.map((step, index) => (
+          <StepCard step={step} isLast={index === JOURNEY_STEPS.length - 1} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Detailed Storytelling Walkthrough -->
+  <Section id="step-by-step" tone="white" spacing="lg">
+    <Container>
+      <div class="space-y-20 lg:space-y-28">
+        {JOURNEY_STEPS.map((step, idx) => {
+          const reversed = idx % 2 === 1;
+          return (
+            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14" data-reveal>
+              <div class={`lg:col-span-6 space-y-5 ${reversed ? 'lg:order-2' : ''}`}>
+                <span class="inline-flex items-center gap-2 rounded-lg bg-[#EFF6FF] px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[#2563EB] border border-[#DBEAFE]">
+                  Step {step.number}
+                </span>
+                <h2 class="text-[clamp(1.65rem,3vw,2.25rem)] font-bold leading-tight text-[#172B4D]">
+                  {step.title}
+                </h2>
+                <p class="text-[1.01rem] leading-[1.68] text-[#64748B]">
+                  {step.detail}
+                </p>
+                <ul class="space-y-2.5 pt-2">
+                  {step.highlights.map((item) => (
+                    <li class="flex items-start gap-2.5 text-sm leading-relaxed text-[#475569]">
+                      <span class="mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#F0FDFA] text-[#0D9488] border border-[#CCFBF1]">
+                        <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class={`lg:col-span-6 ${reversed ? 'lg:order-1' : ''}`}>
+                <JourneyVisual type={step.visualType} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <!-- Honest Note -->
+      <div class="mt-16 rounded-2xl border border-[#DBEAFE] bg-[#F6F9FF] p-6 sm:p-7 text-center max-w-3xl mx-auto" data-reveal>
+        <p class="text-sm leading-relaxed text-[#475569]">
+          <strong class="font-semibold text-[#17366B]">Important note:</strong> Timelines, eligibility, verification documentation, and available features depend on the specific partner, product category, and device compatibility. FasstPay does not promise instant approval or guaranteed financing outcomes.
+        </p>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Common Questions -->
+  <Section tone="soft" spacing="default" class="border-t border-[#E2E8F0]">
+    <Container>
+      <div class="mx-auto max-w-3xl space-y-8" data-reveal>
+        <SectionHeading
+          align="center"
+          eyebrow="Common Questions"
+          title="Before You Get Started"
+        />
+        <FaqAccordion client:visible items={JOURNEY_FAQS} idPrefix="journey-faq" />
+      </div>
+    </Container>
+  </Section>
+
+  <AppDownloadSection
+    headline="Ready to Access the App?"
+    description="Download the official FasstPay Retailer application on Google Play or scan the dynamic QR code below."
+    compact={true}
+  />
+</BaseLayout>

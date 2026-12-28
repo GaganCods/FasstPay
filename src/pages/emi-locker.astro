@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Section from '../components/Section.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import AppDownloadSection from '../components/AppDownloadSection.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import LockerDashboardMockup from '../components/LockerDashboardMockup';
+import SmartphoneMockup from '../components/SmartphoneMockup';
+import FaqAccordion from '../components/FaqAccordion';
+import { APP_CONFIG } from '../lib/config';
+import { FEATURES, PRODUCT_CATEGORIES, LOCKER_FAQS } from '../lib/data';
+
+const deviceCategories = PRODUCT_CATEGORIES.slice(0, 4);
+---
+
+<BaseLayout
+  title="EMI Locker — Your Digital Purchase & EMI Workspace | FasstPay"
+  description="Learn how FasstPay EMI Locker organizes supported purchases, delivers payment reminders, and provides permission-based device management capabilities."
+  canonicalPath="/emi-locker"
+>
+  <!-- Product Hero -->
+  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-16 sm:pt-12 sm:pb-20 lg:pb-24">
+    <Container>
+      <Breadcrumb items={[{ label: 'EMI Locker' }]} />
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-6 space-y-6">
+          <Badge tone="blue">Primary Product</Badge>
+          <h1 class="text-[clamp(2.25rem,4.8vw,3.6rem)] font-bold leading-[1.08] text-[#172B4D]">
+            One Organized Space for Your EMI Journey.
+          </h1>
+          <p class="text-[1.05rem] leading-[1.68] text-[#64748B] max-w-[54ch]">
+            FasstPay EMI Locker brings together supported purchase details, installment reminder visibility, and compatible device management tools in a focused digital experience.
+          </p>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 pt-1">
+            <Button href={APP_CONFIG.RETAILER_APP_URL} external={true} variant="primary" size="lg">
+              Open on Google Play
+            </Button>
+            <Button href="/how-it-works" variant="outline" size="lg">
+              Walk Through the Steps
+            </Button>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <SmartphoneMockup client:load showFloatingCards={false} initialTab="locker" />
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- What is EMI Locker? -->
+  <Section tone="white" spacing="lg">
+    <Container>
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-5" data-reveal>
+          <SectionHeading
+            eyebrow="Overview"
+            title="What is FasstPay EMI Locker?"
+            description="A structured digital companion built around enrolled retail purchases and ongoing installment management."
+          />
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 gap-5 sm:grid-cols-2" data-reveal>
+          {[
+            {
+              title: 'Centralized Product Record',
+              body: 'Links relevant purchase metadata inside a single locker record rather than disconnected notes or receipts.',
+            },
+            {
+              title: 'Structured Reminder Flow',
+              body: 'Surfaces upcoming payment notices inside supported app versions so schedules remain easy to track.',
+            },
+            {
+              title: 'Retailer-Connected Setup',
+              body: 'Supports participating retailers and partners managing device enrollments under clear procedures.',
+            },
+            {
+              title: 'Compatibility-First Design',
+              body: 'Every device management control clearly follows OS policies, hardware capabilities, and granted permissions.',
+            },
+          ].map((card) => (
+            <div class="rounded-2xl border border-[#E2E8F0] bg-[#F6F9FF] p-6">
+              <h3 class="text-[1.04rem] font-bold text-[#172B4D] mb-2">{card.title}</h3>
+              <p class="text-sm leading-[1.64] text-[#64748B]">{card.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Interactive Demonstration -->
+  <Section tone="soft" spacing="lg" class="border-y border-[#E2E8F0]">
+    <Container>
+      <div class="mx-auto mb-10 max-w-2xl text-center" data-reveal>
+        <SectionHeading
+          align="center"
+          eyebrow="Product Preview"
+          title="Inside the EMI Locker Experience"
+          description="Switch between the tabs below to preview how locker records, reminders, and supported device controls are organized."
+        />
+      </div>
+      <div class="mx-auto max-w-4xl" data-reveal>
+        <LockerDashboardMockup client:visible />
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Managing EMI Info -->
+  <Section tone="white" spacing="lg">
+    <Container>
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5 space-y-4" data-reveal>
+          <SectionHeading
+            eyebrow="Ongoing Clarity"
+            eyebrowTone="teal"
+            title="How Users Manage EMI Information"
+            description="Staying organized matters just as much after checkout as it does at the store."
+          />
+        </div>
+        <div class="lg:col-span-7 space-y-4" data-reveal>
+          {[
+            {
+              step: 'Keep details accessible',
+              text: 'Refer back to your enrolled product category and locker information whenever needed inside the supported application.',
+            },
+            {
+              step: 'Watch for timely alerts',
+              text: 'Allow app notifications so scheduled payment reminders can reach you before upcoming due dates.',
+            },
+            {
+              step: 'Reach support directly',
+              text: 'If you have questions about your locker setup, permissions, or verification status, connect with FasstPay support by phone, email, or the contact form.',
+            },
+          ].map((row, idx) => (
+            <div class="flex gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-5">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F0FDFA] text-xs font-bold text-[#0F766E] border border-[#CCFBF1]">
+                0{idx + 1}
+              </span>
+              <div>
+                <h3 class="text-[1rem] font-bold text-[#172B4D]">{row.step}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-[#64748B]">{row.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Device Management Capabilities -->
+  <Section tone="soft" spacing="lg" class="border-y border-[#E2E8F0]">
+    <Container>
+      <div class="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between" data-reveal>
+        <SectionHeading
+          eyebrow="Device Management"
+          title="Built for Supported Configurations"
+          description="Explore the core locker and device management capabilities documented for FasstPay EMI Locker."
+        />
+        <Button href="/features" variant="outline" size="md" class="w-fit shrink-0">
+          Deep Dive Into Features
+        </Button>
+      </div>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+        {FEATURES.map((feature) => (
+          <FeatureCard feature={feature} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Supported Product Categories -->
+  <Section tone="white" spacing="lg">
+    <Container>
+      <div class="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between" data-reveal>
+        <SectionHeading
+          eyebrow="Categories"
+          title="Categories Associated With FasstPay"
+          description="Availability varies by participating partner and product compatibility."
+        />
+        <Button href="/services" variant="outline" size="md" class="w-fit shrink-0">
+          Explore All Services
+        </Button>
+      </div>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        {deviceCategories.map((cat) => (
+          <ServiceCard category={cat} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <AppDownloadSection compact={true} />
+
+  <!-- FAQs -->
+  <Section tone="white" spacing="default">
+    <Container>
+      <div class="mx-auto max-w-3xl space-y-8" data-reveal>
+        <SectionHeading
+          align="center"
+          eyebrow="FAQs"
+          title="Questions About EMI Locker"
+        />
+        <FaqAccordion client:visible items={LOCKER_FAQS} idPrefix="locker-faq" />
+      </div>
+    </Container>
+  </Section>
+
+  <CtaBanner
+    headline="Want to Check Compatibility or Availability?"
+    description="Reach out to the FasstPay team with your questions about EMI Locker or open the official Retailer application."
+  />
+</BaseLayout>

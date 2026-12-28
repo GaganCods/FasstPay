@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Section from '../components/Section.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { PRODUCT_CATEGORIES } from '../lib/data';
+
+// Group the four core services requested on /services, plus cameras as an additional category
+const primaryServices = PRODUCT_CATEGORIES.filter((c) => c.id !== 'cameras');
+const camerasCategory = PRODUCT_CATEGORIES.find((c) => c.id === 'cameras');
+---
+
+<BaseLayout
+  title="Explore Services — Categories & Financial Inquiries | FasstPay"
+  description="Explore mobile purchases, furniture, electronics, cameras, and personal loan inquiries associated with FasstPay. Direct inquiry links — no fabricated listings or fake workflows."
+  canonicalPath="/services"
+>
+  <!-- Hero -->
+  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-14 sm:pt-12 sm:pb-18">
+    <Container>
+      <Breadcrumb items={[{ label: 'Explore Services' }]} />
+      <div class="max-w-3xl space-y-5">
+        <Badge tone="blue">Explore Services</Badge>
+        <h1 class="text-[clamp(2.2rem,4.6vw,3.5rem)] font-bold leading-[1.08] text-[#172B4D]">
+          Categories Built Around Everyday Purchases.
+        </h1>
+        <p class="text-[1.05rem] leading-[1.68] text-[#64748B] max-w-[60ch]">
+          Discover the product and financial service categories associated with FasstPay. Availability, eligibility, and applicable terms are confirmed directly during inquiry and verification.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Large Editorial-Style Category Cards -->
+  <Section tone="white" spacing="lg">
+    <Container>
+      <div class="space-y-12 lg:space-y-16">
+        {primaryServices.map((service, idx) => {
+          const reversed = idx % 2 === 1;
+          return (
+            <article
+              id={service.id}
+              data-reveal
+              class="overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-soft"
+            >
+              <div class="grid grid-cols-1 lg:grid-cols-12">
+                <div class={`relative lg:col-span-6 bg-[#F6F9FF] aspect-[4/3] lg:aspect-auto ${reversed ? 'lg:order-2' : ''}`}>
+                  <img
+                    src={service.image}
+                    alt={service.imageAlt}
+                    width="960"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+                <div class={`lg:col-span-6 flex flex-col justify-center p-7 sm:p-10 lg:p-12 space-y-5 ${reversed ? 'lg:order-1' : ''}`}>
+                  <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#0D9488]">
+                    Service Category 0{idx + 1}
+                  </span>
+                  <h2 class="text-[clamp(1.55rem,2.8vw,2.1rem)] font-bold leading-tight text-[#172B4D]">
+                    {service.title}
+                  </h2>
+                  <p class="text-[0.98rem] leading-[1.68] text-[#64748B]">
+                    {service.details}
+                  </p>
+                  <ul class="space-y-2.5 pt-1">
+                    {service.highlights.map((item) => (
+                      <li class="flex items-start gap-2.5 text-sm text-[#475569]">
+                        <span class="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-[#2563EB]">
+                          <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="pt-3 flex flex-wrap gap-3">
+                    <Button href={service.ctaHref} variant="primary" size="md">
+                      {service.ctaLabel}
+                    </Button>
+                    <Button href="/emi-locker" variant="outline" size="md">
+                      About EMI Locker
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+
+        {camerasCategory && (
+          <article
+            id={camerasCategory.id}
+            data-reveal
+            class="grid grid-cols-1 items-center gap-8 rounded-3xl border border-[#E2E8F0] bg-[#F6F9FF] p-6 sm:p-8 lg:grid-cols-12"
+          >
+            <div class="lg:col-span-4 overflow-hidden rounded-2xl aspect-[4/3] bg-white">
+              <img
+                src={camerasCategory.image}
+                alt={camerasCategory.imageAlt}
+                width="960"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="lg:col-span-8 space-y-3">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#2563EB]">
+                Additional Category
+              </span>
+              <h2 class="text-2xl font-bold text-[#172B4D]">{camerasCategory.title}</h2>
+              <p class="text-[0.96rem] leading-[1.66] text-[#64748B] max-w-2xl">
+                {camerasCategory.details}
+              </p>
+              <div class="pt-2">
+                <Button href={camerasCategory.ctaHref} variant="outline" size="md">
+                  {camerasCategory.ctaLabel}
+                </Button>
+              </div>
+            </div>
+          </article>
+        )}
+      </div>
+
+      <!-- Transparency Disclaimer -->
+      <div class="mt-12 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 text-center text-xs leading-relaxed text-[#64748B] max-w-3xl mx-auto">
+        FasstPay does not publish product listings, prices, interest rates, or instant online loan approvals on this website. All inquiries are routed directly to our support team to confirm current availability and applicable verification procedures.
+      </div>
+    </Container>
+  </Section>
+
+  <CtaBanner
+    headline="Have a Specific Category in Mind?"
+    description="Get in touch with our team to ask about product availability or how FasstPay EMI Locker applies to your purchase."
+    primaryLabel="Contact Support"
+    primaryHref="/contact"
+    primaryExternal={false}
+    secondaryLabel="How It Works"
+    secondaryHref="/how-it-works"
+  />
+</BaseLayout>
