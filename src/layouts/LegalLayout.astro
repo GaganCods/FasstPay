@@ -1,0 +1,321 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import { COMPANY_INFO } from '../lib/config';
+
+export interface TocItem {
+  id: string;
+  number: string;
+  label: string;
+}
+
+export interface HeroIllustration {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  pageTitle: string;
+  intro: string;
+  canonicalPath: string;
+  lastUpdated?: string;
+  effectiveDate?: string;
+  badge?: string;
+  toc: TocItem[];
+  illustration?: HeroIllustration;
+}
+
+const {
+  title,
+  description,
+  pageTitle,
+  intro,
+  canonicalPath,
+  lastUpdated = '29 December 2026',
+  effectiveDate = '[EFFECTIVE DATE]',
+  badge = 'Legal & Policies',
+  toc,
+  illustration,
+} = Astro.props;
+
+const legalPages = [
+  { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Refund & Cancellation', href: '/refund-policy' },
+  { label: 'Disclaimer', href: '/disclaimer' },
+  { label: 'Contact & Support', href: '/contact' },
+  { label: 'MCA Registration', href: '/legal' },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
+  <!-- Clean Two-Column Legal Hero -->
+  <section class="border-b border-[#E2E8F0] bg-[#F6F9FF] pt-10 pb-12 sm:pt-12 sm:pb-14">
+    <Container>
+      <Breadcrumb items={[{ label: 'Legal', href: '/legal' }, { label: pageTitle }]} />
+
+      <div class={illustration ? 'grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12' : 'max-w-3xl'}>
+        <!-- Left: Category label, Heading, Intro, Dates & Launch Notice -->
+        <div class={illustration ? 'lg:col-span-7 space-y-4' : 'space-y-4'}>
+          <Badge tone="blue">{badge}</Badge>
+          <h1 class="text-[clamp(2rem,4.2vw,3.1rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[#172B4D]">
+            {pageTitle}
+          </h1>
+          <p class="text-[1.03rem] leading-[1.68] text-[#475569] max-w-[60ch]">
+            {intro}
+          </p>
+
+          <!-- Document Dates -->
+          <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-medium text-[#475569]">
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5">
+              <span class="text-[#64748B]">Last Updated:</span>
+              <strong class="font-semibold text-[#172B4D]">{lastUpdated}</strong>
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5">
+              <span class="text-[#64748B]">Effective Date:</span>
+              {effectiveDate.startsWith('[') ? (
+                <span class="legal-placeholder">{effectiveDate}</span>
+              ) : (
+                <strong class="font-semibold text-[#172B4D]">{effectiveDate}</strong>
+              )}
+            </span>
+          </div>
+
+          <!-- Initial Launch Draft Notice -->
+          <div class="mt-3 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs leading-relaxed text-[#78350F] max-w-2xl">
+            <strong class="font-semibold">Initial launch draft notice:</strong> Highlighted bracketed fields such as <span class="legal-placeholder">[GSTIN]</span>, <span class="legal-placeholder">[GRIEVANCE OFFICER DETAILS]</span>, and policy-specific timelines are placeholders awaiting business confirmation and legal review prior to public reliance. Nothing in this document represents RBI, banking, or NBFC authorization.
+          </div>
+        </div>
+
+        <!-- Right: Page-Specific 2D Vector Illustration (~42% width) -->
+        {illustration && (
+          <div class="lg:col-span-5 flex items-center justify-center lg:justify-end">
+            <div class="w-full max-w-[290px] sm:max-w-[340px] lg:max-w-[400px] p-2 sm:p-4">
+              <img
+                src={illustration.src}
+                alt={illustration.alt}
+                width={illustration.width}
+                height={illustration.height}
+                loading="eager"
+                decoding="async"
+                class="block h-auto w-full max-h-[300px] sm:max-h-[330px] object-contain mx-auto select-none"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Main Document Body + Sticky TOC -->
+  <section class="bg-white py-12 sm:py-16 lg:py-20">
+    <Container>
+      <!-- Mobile Table of Contents -->
+      <details class="mb-8 rounded-2xl border border-[#E2E8F0] bg-[#F6F9FF] lg:hidden">
+        <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-semibold text-[#172B4D]">
+          <span>Table of Contents ({toc.length} sections)</span>
+          <svg class="h-4 w-4 text-[#64748B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+        <nav aria-label="Mobile table of contents" class="border-t border-[#E2E8F0] px-4 py-3">
+          <ol class="space-y-1 text-sm">
+            {toc.map((item) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="flex items-baseline gap-2 rounded-lg px-2.5 py-1.5 text-[#475569] hover:bg-white hover:text-[#2563EB] transition-colors"
+                >
+                  <span class="font-mono text-[0.72rem] font-semibold text-[#2563EB] shrink-0">
+                    {item.number}
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Sticky Desktop Sidebar TOC -->
+        <aside class="hidden lg:block lg:col-span-3">
+          <div class="sticky top-24 space-y-6">
+            <div class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+              <p class="text-[0.7rem] font-bold uppercase tracking-[0.08em] text-[#17366B] mb-3">
+                On This Page
+              </p>
+              <nav aria-label="Table of contents" class="max-h-[52vh] overflow-y-auto pr-1">
+                <ol id="legal-toc" class="space-y-1 text-[0.83rem]">
+                  {toc.map((item, index) => (
+                    <li>
+                      <a
+                        href={`#${item.id}`}
+                        data-toc-link={item.id}
+                        class={`flex items-start gap-2 rounded-lg px-2.5 py-1.5 leading-snug transition-colors ${
+                          index === 0
+                            ? 'bg-[#EFF6FF] font-semibold text-[#2563EB]'
+                            : 'text-[#475569] hover:bg-white hover:text-[#172B4D]'
+                        }`}
+                      >
+                        <span class="font-mono text-[0.7rem] font-semibold text-[#2563EB]/80 pt-0.5 shrink-0">
+                          {item.number}
+                        </span>
+                        <span>{item.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </div>
+
+            <div class="rounded-2xl border border-[#E2E8F0] bg-white p-5">
+              <p class="text-[0.7rem] font-bold uppercase tracking-[0.08em] text-[#17366B] mb-3">
+                All Legal Pages
+              </p>
+              <nav aria-label="Legal policies navigation">
+                <ul class="space-y-1 text-[0.83rem]">
+                  {legalPages.map((p) => {
+                    const active = currentPath === p.href;
+                    return (
+                      <li>
+                        <a
+                          href={p.href}
+                          aria-current={active ? 'page' : undefined}
+                          class={`block rounded-lg px-2.5 py-1.5 transition-colors ${
+                            active
+                              ? 'bg-[#EFF6FF] font-semibold text-[#2563EB]'
+                              : 'text-[#64748B] hover:bg-[#F6F9FF] hover:text-[#172B4D]'
+                          }`}
+                        >
+                          {p.label}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Legal Reading Column -->
+        <div class="lg:col-span-9 space-y-10">
+          <article class="legal-prose rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-soft sm:p-9 lg:p-12">
+            <slot />
+          </article>
+
+          <!-- Final Contact / Support Card -->
+          <div class="rounded-2xl border border-[#E2E8F0] bg-[#F6F9FF] p-6 sm:p-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="space-y-1.5 max-w-xl">
+              <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[#0D9488]">
+                Questions or Grievances?
+              </p>
+              <h2 class="text-lg font-bold text-[#172B4D]">
+                Need clarification on this document?
+              </h2>
+              <p class="text-sm leading-relaxed text-[#64748B]">
+                Contact {COMPANY_INFO.LEGAL_NAME} (FasstPay) support at{' '}
+                <a href={COMPANY_INFO.EMAIL_HREF} class="font-semibold text-[#2563EB] hover:underline">
+                  {COMPANY_INFO.EMAIL}
+                </a>{' '}
+                or reach our team via the Contact &amp; Support page.
+              </p>
+              <p class="text-xs text-[#475569]">
+                <strong class="font-semibold text-[#172B4D]">Working Hours:</strong> {COMPANY_INFO.SUPPORT_HOURS}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <Button href="/contact#contact-form" variant="primary" size="md">
+                Contact Support
+              </Button>
+            </div>
+          </div>
+
+          <!-- Mobile All-Policies Switcher -->
+          <div class="rounded-2xl border border-[#E2E8F0] bg-white p-5 lg:hidden">
+            <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#17366B] mb-3">
+              All Legal &amp; Policy Pages
+            </p>
+            <div class="flex flex-wrap gap-2">
+              {legalPages.map((p) => (
+                <a
+                  href={p.href}
+                  class={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    currentPath === p.href
+                      ? 'border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]'
+                      : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#2563EB]'
+                  }`}
+                >
+                  {p.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Active Section TOC Highlighting -->
+  <script>
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    const sections = tocLinks
+      .map((link) => document.getElementById(link.dataset.tocLink || ''))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (tocLinks.length > 0 && sections.length > 0) {
+      const setActive = (id: string) => {
+        tocLinks.forEach((link) => {
+          const isMatch = link.dataset.tocLink === id;
+          link.classList.toggle('bg-[#EFF6FF]', isMatch);
+          link.classList.toggle('font-semibold', isMatch);
+          link.classList.toggle('text-[#2563EB]', isMatch);
+          link.classList.toggle('text-[#475569]', !isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length > 0) {
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: '-18% 0px -65% 0px', threshold: [0, 0.2] }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+
+      // Handle clicking an anchor smoothly
+      tocLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          const id = link.dataset.tocLink;
+          if (id) setActive(id);
+        });
+      });
+
+      // Respect initial URL hash
+      if (window.location.hash) {
+        const hashId = window.location.hash.slice(1);
+        if (sections.some((s) => s.id === hashId)) setActive(hashId);
+      }
+    }
+  </script>
+</BaseLayout>

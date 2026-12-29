@@ -6,7 +6,6 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import Badge from '../components/Badge.astro';
 import Button from '../components/Button.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import CtaBanner from '../components/CtaBanner.astro';
 import { COMPANY_INFO, APP_CONFIG } from '../lib/config';
 ---
 
@@ -16,17 +15,33 @@ import { COMPANY_INFO, APP_CONFIG } from '../lib/config';
   canonicalPath="/about"
 >
   <!-- Hero -->
-  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-16 sm:pt-12 sm:pb-20">
+  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-12 sm:pt-12 sm:pb-16">
     <Container>
       <Breadcrumb items={[{ label: 'About FasstPay' }]} />
-      <div class="max-w-3xl space-y-5">
-        <Badge tone="blue">About FasstPay</Badge>
-        <h1 class="text-[clamp(2.2rem,4.6vw,3.5rem)] font-bold leading-[1.08] text-[#172B4D]">
-          Building a Clearer Digital EMI Locker Experience.
-        </h1>
-        <p class="text-[1.06rem] leading-[1.68] text-[#64748B] max-w-[60ch]">
-          FasstPay is a technology-driven EMI Locker platform operated by {COMPANY_INFO.LEGAL_NAME}. Our goal is simple: make purchase organization, EMI reminders, and supported device management easier to understand and access.
-        </p>
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-7 space-y-5">
+          <Badge tone="blue">About FasstPay</Badge>
+          <h1 class="text-[clamp(2.2rem,4.6vw,3.5rem)] font-bold leading-[1.08] text-[#172B4D]">
+            Building a Clearer Digital EMI Locker Experience.
+          </h1>
+          <p class="text-[1.06rem] leading-[1.68] text-[#64748B] max-w-[58ch]">
+            FasstPay is a technology-driven EMI Locker platform operated by {COMPANY_INFO.LEGAL_NAME}. Our goal is simple: make purchase organization, EMI reminders, and supported device management easier to understand and access.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex items-center justify-center lg:justify-end">
+          <div class="w-full max-w-[330px] sm:max-w-[380px] lg:max-w-[440px]">
+            <img
+              src="/images/hero-about.svg"
+              alt="Flat vector illustration of a modern blue and navy technology office building with an upward teal growth arrow and shield checkmark"
+              width="560"
+              height="440"
+              loading="eager"
+              decoding="async"
+              class="block h-auto w-full object-contain mx-auto select-none"
+            />
+          </div>
+        </div>
       </div>
     </Container>
   </section>
@@ -159,14 +174,4 @@ import { COMPANY_INFO, APP_CONFIG } from '../lib/config';
       </div>
     </Container>
   </Section>
-
-  <CtaBanner
-    headline="Want to Speak With the FasstPay Team?"
-    description="Whether you are exploring EMI Locker or need support details, we are here to assist."
-    primaryLabel="Open EMI Locker"
-    primaryHref={APP_CONFIG.RETAILER_APP_URL}
-    primaryExternal={true}
-    secondaryLabel="Contact Us"
-    secondaryHref="/contact"
-  />
 </BaseLayout>

@@ -1,0 +1,110 @@
+---
+import LegalLayout, { type TocItem } from '../layouts/LegalLayout.astro';
+import { COMPANY_INFO } from '../lib/config';
+
+const toc: TocItem[] = [
+  { id: 'nature', number: '01', label: 'Nature of the Platform' },
+  { id: 'service-limits', number: '02', label: 'Service Limitations' },
+  { id: 'financial-info', number: '03', label: 'Financial Information' },
+  { id: 'third-party', number: '04', label: 'Third-Party Services' },
+  { id: 'no-guarantee', number: '05', label: 'No Guaranteed Outcomes' },
+  { id: 'accuracy', number: '06', label: 'Accuracy of Information' },
+  { id: 'liability', number: '07', label: 'Liability Limitations' },
+  { id: 'incorporation', number: '08', label: 'Corporate Record Notice' },
+];
+---
+
+<LegalLayout
+  title="Disclaimer — FasstPay"
+  description="Important disclaimer explaining the nature, limitations, financial information boundaries, and liability terms of the FasstPay website and EMI Locker platform."
+  pageTitle="Disclaimer"
+  intro="Please read this Disclaimer carefully to understand what FasstPay provides, what it does not provide, and the limitations governing information shown across our website."
+  canonicalPath="/disclaimer"
+  lastUpdated="29 December 2026"
+  effectiveDate="[EFFECTIVE DATE]"
+  badge="Legal Notice"
+  toc={toc}
+  illustration={{
+    src: '/images/hero-disclaimer.webp',
+    alt: 'Flat vector illustration of legal notice documents reviewed with a magnifying glass and info alert badge',
+    width: 656,
+    height: 662,
+  }}
+>
+  <section id="nature">
+    <h2><span class="sec-num">01</span> Nature of the Platform</h2>
+    <p>
+      <strong>FasstPay</strong>, operated by <strong>{COMPANY_INFO.LEGAL_NAME}</strong>, is a technology platform centered around EMI Locker digital software and related informational workflows for Indian consumers and participating partners.
+    </p>
+    <div class="legal-callout-amber">
+      <strong>Important Regulatory Clarification:</strong> Unless explicitly verified and published with official authorization numbers, FasstPay is <strong>not</strong> a bank, Reserve Bank of India (RBI)-regulated Non-Banking Financial Company (NBFC), licensed money lender, credit bureau, payment aggregator, or financial institution.
+    </div>
+    <p>
+      Nothing on this website should be interpreted as banking advice, lending solicitation, an offer to extend credit, or a regulated financial product recommendation.
+    </p>
+  </section>
+
+  <section id="service-limits">
+    <h2><span class="sec-num">02</span> Service Limitations</h2>
+    <p>
+      Capabilities described on this website — including digital EMI Locker records, payment reminders, remote device access, auto device lock, location tracking, SIM tracking, and SMS lock/unlock — are subject to technical compatibility, device hardware, operating system policies, carrier networks, enrollment status, and user-granted permissions.
+    </p>
+    <p>
+      Not all capabilities are available on every device or in every region of India. Smartphone screens, workspace cards, and diagrams displayed on this website are <strong>illustrative interface concepts</strong> created to explain product functionality and are not live screenshots of active customer accounts.
+    </p>
+  </section>
+
+  <section id="financial-info">
+    <h2><span class="sec-num">03</span> Financial Information Disclaimer</h2>
+    <p>
+      All content published on the FasstPay website (including service category descriptions, journey explanations, FAQs, and contact prompts) is provided purely for <strong>general informational purposes</strong>. It does not constitute legal, tax, investment, credit, or financial advice.
+    </p>
+    <p>
+      Before entering into any installment purchase, loan inquiry, or financial arrangement in INR (₹), you should independently review the written agreement, fee disclosures, repayment terms, interest rates, and partner credentials, and consult a qualified professional where appropriate.
+    </p>
+  </section>
+
+  <section id="third-party">
+    <h2><span class="sec-num">04</span> Third-Party Service Disclaimer</h2>
+    <p>
+      <strong>FasstPay is not currently partnered with any bank, NBFC, lender, payment gateway, or third-party financial institution.</strong> Any references to general third-party tools or independent distribution channels (such as Google Play, telecom carriers, or device manufacturers) are purely informational and do not imply sponsorship, endorsement, or formal partnership.
+    </p>
+    <p>
+      We do not control or assume responsibility for the accuracy, availability, warranties, pricing, defect resolution, lending decisions, or independent privacy/refund policies of any third party.
+    </p>
+  </section>
+
+  <section id="no-guarantee">
+    <h2><span class="sec-num">05</span> No Guaranteed Approval or Outcomes</h2>
+    <p>
+      Submitting an inquiry through our website, downloading the FasstPay application, or contacting our support team does <strong>not</strong> constitute a loan application, pre-approval, credit commitment, or purchase guarantee.
+    </p>
+    <p>
+      FasstPay makes <strong>no representation or guarantee</strong> regarding instant approvals, approval percentages, specific interest rates, repayment tenures, product availability, or financing outcomes. Every inquiry is subject to the applicable independent verification and approval process.
+    </p>
+  </section>
+
+  <section id="accuracy">
+    <h2><span class="sec-num">06</span> Accuracy of Displayed Information</h2>
+    <p>
+      We make reasonable efforts to ensure information on this website is accurate, clear, and up to date. However, because FasstPay is at an initial launch stage and digital platforms evolve rapidly, errors, omissions, or outdated descriptions may occasionally occur.
+    </p>
+    <p>
+      FasstPay reserves the right to revise, update, or remove website content, service descriptions, and policy drafts at any time without prior notice. Always confirm current availability, pricing, and applicable terms directly with our support team or participating partner before relying on any statement.
+    </p>
+  </section>
+
+  <section id="liability">
+    <h2><span class="sec-num">07</span> Liability Limitations</h2>
+    <p>
+      To the fullest extent permitted by Applicable Law in India, FasstPay, {COMPANY_INFO.LEGAL_NAME}, and their personnel shall not be liable for any direct, indirect, incidental, consequential, or special loss or damage arising from: (a) reliance on general information published on this website; (b) temporary unavailability, technical glitches, or third-party outages; (c) actions or omissions of independent retailers, partners, or device manufacturers; or (d) unauthorized access resulting from compromised user credentials or devices.
+    </p>
+  </section>
+
+  <section id="incorporation">
+    <h2><span class="sec-num">08</span> Corporate Incorporation Record Notice</h2>
+    <p>
+      As noted on the <a href="/legal">Legal &amp; Incorporation</a> page, the Ministry of Corporate Affairs (MCA) Certificate of Incorporation for {COMPANY_INFO.LEGAL_NAME} (CIN: {COMPANY_INFO.CIN}) solely evidences corporate incorporation under the Companies Act, 2013. It is <strong>not</strong> a license, regulatory approval, or permission from any sectoral regulator to solicit deposits, operate as an NBFC, or provide regulated banking services.
+    </p>
+  </section>
+</LegalLayout>

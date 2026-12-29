@@ -322,11 +322,6 @@ export default function SmartphoneMockup({
           </div>
         </div>
       </div>
-
-      {/* Transparent concept label */}
-      <p className="mt-4 text-center text-[0.72rem] text-[#64748B]">
-        Illustrative interface concept — actual screens vary by app version and device.
-      </p>
     </div>
   );
 }

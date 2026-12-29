@@ -5,7 +5,6 @@ import Section from '../components/Section.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Badge from '../components/Badge.astro';
 import Button from '../components/Button.astro';
-import CtaBanner from '../components/CtaBanner.astro';
 import { PRODUCT_CATEGORIES } from '../lib/data';
 
 // Group the four core services requested on /services, plus cameras as an additional category
@@ -19,17 +18,33 @@ const camerasCategory = PRODUCT_CATEGORIES.find((c) => c.id === 'cameras');
   canonicalPath="/services"
 >
   <!-- Hero -->
-  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-14 sm:pt-12 sm:pb-18">
+  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-12 sm:pt-12 sm:pb-14">
     <Container>
       <Breadcrumb items={[{ label: 'Explore Services' }]} />
-      <div class="max-w-3xl space-y-5">
-        <Badge tone="blue">Explore Services</Badge>
-        <h1 class="text-[clamp(2.2rem,4.6vw,3.5rem)] font-bold leading-[1.08] text-[#172B4D]">
-          Categories Built Around Everyday Purchases.
-        </h1>
-        <p class="text-[1.05rem] leading-[1.68] text-[#64748B] max-w-[60ch]">
-          Discover the product and financial service categories associated with FasstPay. Availability, eligibility, and applicable terms are confirmed directly during inquiry and verification.
-        </p>
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-7 space-y-5">
+          <Badge tone="blue">Explore Services</Badge>
+          <h1 class="text-[clamp(2.2rem,4.6vw,3.5rem)] font-bold leading-[1.08] text-[#172B4D]">
+            Categories Built Around Everyday Purchases.
+          </h1>
+          <p class="text-[1.05rem] leading-[1.68] text-[#64748B] max-w-[58ch]">
+            Discover the product and financial service categories associated with FasstPay. Availability, eligibility, and applicable terms are confirmed directly during inquiry and verification.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex items-center justify-center lg:justify-end">
+          <div class="w-full max-w-[330px] sm:max-w-[380px] lg:max-w-[440px]">
+            <img
+              src="/images/hero-services.svg"
+              alt="Flat vector illustration of smartphone, laptop, camera, and home furniture category tiles arranged around a central financial card emblem"
+              width="560"
+              height="440"
+              loading="eager"
+              decoding="async"
+              class="block h-auto w-full object-contain mx-auto select-none"
+            />
+          </div>
+        </div>
       </div>
     </Container>
   </section>
@@ -135,14 +150,4 @@ const camerasCategory = PRODUCT_CATEGORIES.find((c) => c.id === 'cameras');
       </div>
     </Container>
   </Section>
-
-  <CtaBanner
-    headline="Have a Specific Category in Mind?"
-    description="Get in touch with our team to ask about product availability or how FasstPay EMI Locker applies to your purchase."
-    primaryLabel="Contact Support"
-    primaryHref="/contact"
-    primaryExternal={false}
-    secondaryLabel="How It Works"
-    secondaryHref="/how-it-works"
-  />
 </BaseLayout>

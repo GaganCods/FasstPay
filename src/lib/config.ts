@@ -28,6 +28,8 @@ export const COMPANY_INFO = {
     'Plot No. C-3 Block-1, Alpha Greater Noida, Noida, Gautam Buddha Nagar, 201310, Uttar Pradesh',
   MCA_ADDRESS:
     "10-057, I Thum's Galleria, Plot No- C-3 Block-1, Alpha Greater Noida, Noida, Gautam Buddha Nagar- 201310, Uttar Pradesh",
+  SUPPORT_HOURS:
+    'Monday to Saturday, 10:00 AM – 6:00 PM IST (Closed on Sundays & national/public holidays)',
   LEGAL_PDF_PATH: '/legal/SPICE-Part-B-Approval-Letter-AC3471230.pdf',
   LEGAL_PDF_FILENAME: 'Anika-Technology-Certificate-of-Incorporation.pdf',
 } as const;

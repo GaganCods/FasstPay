@@ -10,7 +10,6 @@ import StepCard from '../components/StepCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import BenefitCard from '../components/BenefitCard.astro';
 import AppDownloadSection from '../components/AppDownloadSection.astro';
-import CtaBanner from '../components/CtaBanner.astro';
 import SmartphoneMockup from '../components/SmartphoneMockup';
 import LockerDashboardMockup from '../components/LockerDashboardMockup';
 import FaqAccordion from '../components/FaqAccordion';
@@ -328,7 +327,7 @@ const primaryFeatures = FEATURES.slice(0, 6);
   <AppDownloadSection />
 
   <!-- SECTION 9: FAQs -->
-  <Section tone="white" spacing="lg">
+  <Section id="faqs" tone="white" spacing="lg" class="scroll-mt-20">
     <Container>
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div class="lg:col-span-4 space-y-4" data-reveal>
@@ -352,15 +351,4 @@ const primaryFeatures = FEATURES.slice(0, 6);
       </div>
     </Container>
   </Section>
-
-  <!-- SECTION 10: FINAL CTA -->
-  <CtaBanner
-    headline="Ready to Take Control of Your EMI Journey?"
-    description="Explore FasstPay EMI Locker and discover a simpler digital experience."
-    primaryLabel="Open EMI Locker"
-    primaryHref={APP_CONFIG.RETAILER_APP_URL}
-    primaryExternal={true}
-    secondaryLabel="Contact Us"
-    secondaryHref="/contact"
-  />
 </BaseLayout>

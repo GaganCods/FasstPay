@@ -19,24 +19,40 @@ import { JOURNEY_STEPS, JOURNEY_FAQS } from '../lib/data';
   canonicalPath="/how-it-works"
 >
   <!-- Hero -->
-  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-16 sm:pt-12 sm:pb-20">
+  <section class="bg-hero-glow border-b border-[#E2E8F0] pt-10 pb-12 sm:pt-12 sm:pb-16">
     <Container>
       <Breadcrumb items={[{ label: 'How It Works' }]} />
-      <div class="max-w-3xl space-y-5">
-        <Badge tone="teal">Customer Journey</Badge>
-        <h1 class="text-[clamp(2.2rem,4.6vw,3.5rem)] font-bold leading-[1.08] text-[#172B4D]">
-          From Choosing a Product to Staying in Control.
-        </h1>
-        <p class="text-[1.06rem] leading-[1.68] text-[#64748B] max-w-[60ch]">
-          No technical jargon or hidden steps. Here is a clear walkthrough of how the FasstPay EMI Locker experience works from start to ongoing management.
-        </p>
-        <div class="pt-2 flex flex-wrap gap-3">
-          <Button href="#step-by-step" variant="primary" size="lg">
-            Explore Each Step
-          </Button>
-          <Button href="/contact" variant="outline" size="lg">
-            Ask a Question
-          </Button>
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-7 space-y-5">
+          <Badge tone="teal">Customer Journey</Badge>
+          <h1 class="text-[clamp(2.2rem,4.6vw,3.5rem)] font-bold leading-[1.08] text-[#172B4D]">
+            From Choosing a Product to Staying in Control.
+          </h1>
+          <p class="text-[1.06rem] leading-[1.68] text-[#64748B] max-w-[58ch]">
+            No technical jargon or hidden steps. Here is a clear walkthrough of how the FasstPay EMI Locker experience works from start to ongoing management.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <Button href="#step-by-step" variant="primary" size="lg">
+              Explore Each Step
+            </Button>
+            <Button href="/contact" variant="outline" size="lg">
+              Ask a Question
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex items-center justify-center lg:justify-end">
+          <div class="w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px] p-1 sm:p-2">
+            <img
+              src="/images/hero-how-it-works.webp"
+              alt="Flat vector illustration of a four-step EMI Locker journey connecting shopping bag, padlock, verification shield, and reminder bell"
+              width="820"
+              height="416"
+              loading="eager"
+              decoding="async"
+              class="block h-auto w-full object-contain mx-auto select-none"
+            />
+          </div>
         </div>
       </div>
     </Container>

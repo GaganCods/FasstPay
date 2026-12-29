@@ -225,9 +225,6 @@ export default function LockerDashboardMockup() {
           )}
         </div>
       </div>
-      <p className="mt-3 text-center text-xs text-[#64748B]">
-        Visual concept only — shown to illustrate how EMI Locker organizes supported features.
-      </p>
     </div>
   );
 }

@@ -2,96 +2,350 @@
 import Container from './Container.astro';
 import FasstPayLogo from './FasstPayLogo.astro';
 import { APP_CONFIG, COMPANY_INFO } from '../lib/config';
+
+interface FooterLink {
+  label: string;
+  href: string;
+  external?: boolean;
+  mutedNote?: string;
+}
+
+interface FooterColumn {
+  heading: string;
+  links: FooterLink[];
+}
+
+const columns: FooterColumn[] = [
+  {
+    heading: 'Company',
+    links: [
+      { label: 'About Us', href: '/about' },
+      { label: 'How It Works', href: '/how-it-works' },
+      { label: 'Contact Us', href: '/contact' },
+    ],
+  },
+  {
+    heading: 'Products',
+    links: [
+      { label: 'EMI Locker', href: '/emi-locker' },
+      { label: 'Features', href: '/features' },
+      { label: 'Financial Services', href: '/services' },
+    ],
+  },
+  {
+    heading: 'Support',
+    links: [
+      { label: 'Help & Support', href: '/contact' },
+      { label: 'FAQs', href: '/#faqs' },
+      { label: 'Contact Support', href: '/contact#contact-form' },
+    ],
+  },
+  {
+    heading: 'Legal',
+    links: [
+      { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      { label: 'Refund Policy', href: '/refund-policy' },
+      { label: 'Disclaimer', href: '/disclaimer' },
+      { label: 'MCA Registration', href: '/legal' },
+    ],
+  },
+];
 ---
 
-<footer class="border-t border-[#E2E8F0] bg-[#F6F9FF] text-[#172B4D]">
-  <Container class="py-14 lg:py-16">
-    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
-      <!-- Column 1: Brand -->
-      <div class="lg:col-span-4 space-y-4">
-        <a href="/" aria-label="FasstPay Home" class="inline-block">
-          <FasstPayLogo />
-        </a>
-        <p class="text-sm font-medium text-[#17366B]">{APP_CONFIG.TAGLINE}</p>
-        <p class="max-w-xs text-sm leading-relaxed text-[#64748B]">
-          A smarter digital EMI Locker platform designed to help organize supported purchases, EMI information, reminders, and connected device features.
-        </p>
-        <div class="pt-1 flex flex-col gap-1.5 text-sm text-[#475569]">
-          <a href={COMPANY_INFO.PHONE_HREF} class="hover:text-[#2563EB] transition-colors w-fit">
-            {COMPANY_INFO.PHONE_DISPLAY}
-          </a>
-          <a href={COMPANY_INFO.EMAIL_HREF} class="hover:text-[#2563EB] transition-colors w-fit break-all">
-            {COMPANY_INFO.EMAIL}
-          </a>
-        </div>
+<footer
+  class="relative overflow-hidden pt-16 pb-14 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20 text-[#172B4D]"
+  style="background:
+    radial-gradient(ellipse 92% 46% at 50% 62%, rgba(56, 189, 248, 0.24), transparent 72%),
+    radial-gradient(ellipse 75% 38% at 78% 82%, rgba(20, 184, 166, 0.14), transparent 72%),
+    linear-gradient(
+      180deg,
+      #FFFFFF 0%,
+      #FFFFFF 13%,
+      #F7FAFF 26%,
+      #E8F1FF 40%,
+      #C4DBFE 54%,
+      #6FA5FB 66%,
+      #2563EB 77%,
+      #1A45A3 85%,
+      #112A5B 92%,
+      #08132B 100%
+    );"
+>
+  <Container class="relative z-10 space-y-8 sm:space-y-10">
+    <!-- 1. MINIMAL CTA BANNER WITH SOFT GRADIENT, CIRCLES & 2D VECTOR ILLUSTRATION -->
+    <div
+      id="footer-cta-card"
+      data-reveal
+      class="cta-card-motion relative overflow-hidden rounded-[28px] border border-[#DBEAFE]/90 shadow-[0_22px_56px_-26px_rgba(37,99,235,0.22)]"
+      style="background:
+        radial-gradient(ellipse 60% 80% at 8% 15%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(ellipse 52% 72% at 90% 85%, rgba(20, 184, 166, 0.14), transparent 68%),
+        linear-gradient(135deg, #FFFFFF 0%, #F4F8FF 52%, #EAF3FF 100%);"
+    >
+      <!-- Minimal decorative circles -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <!-- Subtle top-left gradient circle -->
+        <div
+          class="cta-orb-drift absolute -left-20 -top-20 h-52 w-52 rounded-full sm:h-60 sm:w-60"
+          style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.14) 0%, rgba(56, 189, 248, 0.10) 100%);"
+        />
+
+        <!-- Soft gradient circle framing the 2D vector illustration -->
+        <div
+          class="cta-orb-drift-alt absolute -bottom-20 right-1/2 translate-x-1/2 h-72 w-72 rounded-full sm:h-80 sm:w-80 lg:translate-x-0 lg:-bottom-24 lg:right-8 lg:h-[22rem] lg:w-[22rem]"
+          style="background: linear-gradient(145deg, rgba(56, 189, 248, 0.18) 0%, rgba(37, 99, 235, 0.10) 54%, rgba(20, 184, 166, 0.15) 100%);"
+        />
+
+        <!-- Single delicate outer ring -->
+        <div
+          class="cta-orb-drift absolute -bottom-12 right-1/2 translate-x-1/2 h-[20.5rem] w-[20.5rem] rounded-full border border-[#2563EB]/12 sm:h-[22rem] sm:w-[22rem] lg:translate-x-0 lg:-bottom-16 lg:right-0 lg:h-[25rem] lg:w-[25rem]"
+        />
       </div>
 
-      <!-- Column 2: Explore -->
-      <div class="lg:col-span-3">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.08em] text-[#17366B] mb-4">
-          Explore
-        </h2>
-        <ul class="space-y-3 text-sm text-[#64748B]">
-          <li><a href="/emi-locker" class="hover:text-[#2563EB] transition-colors">EMI Locker</a></li>
-          <li><a href="/features" class="hover:text-[#2563EB] transition-colors">Features</a></li>
-          <li><a href="/how-it-works" class="hover:text-[#2563EB] transition-colors">How It Works</a></li>
-          <li><a href="/services" class="hover:text-[#2563EB] transition-colors">Explore Services</a></li>
-        </ul>
-      </div>
+      <div class="relative z-10 grid grid-cols-1 items-end gap-4 lg:grid-cols-12 lg:gap-8">
+        <!-- Minimal Copy & Single Primary Action -->
+        <div class="lg:col-span-6 self-center px-7 pt-10 pb-4 text-center sm:px-12 sm:pt-12 lg:py-16 lg:pl-14 lg:pr-4 lg:text-left">
+          <h2
+            class="cta-stagger text-[clamp(1.75rem,3.2vw,2.55rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#172B4D]"
+            style="--stagger-delay: 60ms;"
+          >
+            Make Your Purchases Easier with FasstPay
+          </h2>
 
-      <!-- Column 3: Company -->
-      <div class="lg:col-span-2">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.08em] text-[#17366B] mb-4">
-          Company
-        </h2>
-        <ul class="space-y-3 text-sm text-[#64748B]">
-          <li><a href="/about" class="hover:text-[#2563EB] transition-colors">About FasstPay</a></li>
-          <li><a href="/contact" class="hover:text-[#2563EB] transition-colors">Contact & Support</a></li>
-          <li>
+          <p
+            class="cta-stagger mx-auto mt-3.5 max-w-md text-[0.98rem] leading-[1.65] text-[#475569] lg:mx-0"
+            style="--stagger-delay: 140ms;"
+          >
+            Discover a smarter way to manage your purchases and EMI experience with EMI Locker.
+          </p>
+
+          <div class="cta-stagger mt-7" style="--stagger-delay: 220ms;">
             <a
-              href={APP_CONFIG.RETAILER_APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 hover:text-[#2563EB] transition-colors"
+              href="/emi-locker"
+              class="group inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-[0.95rem] font-semibold text-white shadow-[0_12px_28px_-8px_rgba(37,99,235,0.58)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-8px_rgba(37,99,235,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+              style="background: linear-gradient(135deg, #2563EB 0%, #17366B 100%);"
             >
-              Google Play App
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M7 7h10v10" />
+              <span>Explore EMI Locker</span>
+              <svg
+                class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
-          </li>
-        </ul>
-      </div>
+          </div>
+        </div>
 
-      <!-- Column 4: Information -->
-      <div class="lg:col-span-3">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.08em] text-[#17366B] mb-4">
-          Information
-        </h2>
-        <ul class="space-y-3 text-sm text-[#64748B]">
-          <li>
-            <a href="/legal" class="hover:text-[#2563EB] transition-colors">
-              Legal & Incorporation
-            </a>
-          </li>
-          <li>
-            <span class="text-[#94A3B8]" title="Policy document will be published here once approved">
-              Privacy Policy <span class="text-xs">(pending publication)</span>
-            </span>
-          </li>
-          <li>
-            <span class="text-[#94A3B8]" title="Policy document will be published here once approved">
-              Terms & Conditions <span class="text-xs">(pending publication)</span>
-            </span>
-          </li>
-        </ul>
+        <!-- Colorful 2D Vector People Illustration with Scroll Parallax -->
+        <div class="lg:col-span-6 flex justify-center lg:justify-end self-end px-4 pt-2 lg:px-8 lg:pt-8">
+          <div id="footer-cta-visual" class="cta-vector-parallax w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[430px]">
+            <img
+              src="/images/cta-people-vector.webp"
+              alt="Smiling users managing purchases and EMI reminders on their smartphones with FasstPay"
+              width="900"
+              height="741"
+              loading="lazy"
+              decoding="async"
+              class="block h-auto w-full object-contain select-none"
+            />
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col gap-3 border-t border-[#E2E8F0] pt-6 text-xs text-[#64748B] sm:flex-row sm:items-center sm:justify-between">
-      <p>© 2026 FasstPay. All rights reserved.</p>
-      <p>Operated by {COMPANY_INFO.SHORT_NAME} · CIN {COMPANY_INFO.CIN}</p>
+    <!-- 2. MAIN WHITE FOOTER CARD -->
+    <div
+      class="relative overflow-hidden rounded-[28px] border border-white/85 bg-white px-6 pt-10 pb-8 shadow-[0_28px_72px_-28px_rgba(6,15,34,0.48)] sm:px-10 sm:pt-12 sm:pb-9 lg:px-14 lg:pt-14 lg:pb-10"
+    >
+      <!-- Subtle oversized official text logo watermark behind lower footer area -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none select-none absolute inset-x-0 bottom-0 z-0 flex justify-center overflow-hidden px-4"
+      >
+        <img
+          src="/images/fasstpay-text-logo.png"
+          alt=""
+          width={300}
+          height={49}
+          loading="lazy"
+          decoding="async"
+          class="w-[min(86%,860px)] h-auto object-contain opacity-[0.06] select-none"
+        />
+      </div>
+
+      <!-- Card Content -->
+      <div class="relative z-10">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Left Section: Official Logo, Brand Description & Verified Action Icons -->
+          <div class="lg:col-span-4 space-y-5">
+            <a href="/" aria-label="FasstPay Home" class="inline-block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">
+              <FasstPayLogo type="full" size="md" />
+            </a>
+
+            <p class="max-w-xs text-[0.92rem] leading-[1.68] text-[#64748B]">
+              FasstPay makes purchase and EMI management simpler with smart digital solutions designed to give you more control.
+            </p>
+
+            <!-- Verified direct contact / official app icon links (no unverified social URLs) -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                href={APP_CONFIG.RETAILER_APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="FasstPay Retailer App on Google Play"
+                title="Google Play App"
+                class="inline-flex h-10 items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F6F9FF] px-3.5 text-xs font-semibold text-[#17366B] transition-all duration-200 hover:border-[#2563EB]/40 hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+              >
+                <svg class="h-4 w-4 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+                <span>Google Play</span>
+              </a>
+
+              <a
+                href={COMPANY_INFO.PHONE_HREF}
+                aria-label={`Call FasstPay at ${COMPANY_INFO.PHONE_DISPLAY}`}
+                title={COMPANY_INFO.PHONE_DISPLAY}
+                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F6F9FF] text-[#17366B] transition-all duration-200 hover:border-[#2563EB]/40 hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </a>
+
+              <a
+                href={COMPANY_INFO.EMAIL_HREF}
+                aria-label={`Email FasstPay at ${COMPANY_INFO.EMAIL}`}
+                title={COMPANY_INFO.EMAIL}
+                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F6F9FF] text-[#17366B] transition-all duration-200 hover:border-[#14B8A6]/50 hover:bg-[#F0FDFA] hover:text-[#0D9488]"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Section: 4 Link Columns -->
+          <div class="lg:col-span-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 lg:grid-cols-[1fr_1fr_1fr_1.25fr] lg:gap-8">
+            {columns.map((col) => (
+              <nav aria-label={`${col.heading} links`}>
+                <h3 class="text-[0.8rem] font-bold uppercase tracking-[0.08em] text-[#17366B]">
+                  {col.heading}
+                </h3>
+                <span aria-hidden="true" class="mt-2 mb-4 block h-[2px] w-5 rounded-full bg-[#14B8A6]" />
+                <ul class="space-y-3 text-[0.9rem]">
+                  {col.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        target={link.external ? '_blank' : undefined}
+                        rel={link.external ? 'noopener noreferrer' : undefined}
+                        class="group inline-flex flex-col items-start gap-1 text-[#64748B] transition-colors duration-150 hover:text-[#2563EB] xl:flex-row xl:items-center xl:gap-1.5"
+                      >
+                        <span class="transition-transform duration-150 group-hover:translate-x-0.5 leading-snug">
+                          {link.label}
+                        </span>
+                        {link.mutedNote && (
+                          <span class="shrink-0 rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[0.62rem] font-medium leading-none text-[#64748B]">
+                            {link.mutedNote}
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+        </div>
+
+        <!-- 3. BOTTOM COPYRIGHT BAR -->
+        <div class="mt-12 flex flex-col gap-4 border-t border-[#E2E8F0] pt-6 text-[0.8rem] text-[#64748B] sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © 2026 FasstPay. All rights reserved.
+            <span class="hidden md:inline text-[#CBD5E1] mx-2">·</span>
+            <span class="block mt-1 md:inline md:mt-0 text-[#64748B]/90">
+              Operated by {COMPANY_INFO.SHORT_NAME}
+            </span>
+          </p>
+
+          <nav aria-label="Legal quick links" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[0.78rem] sm:gap-x-0 sm:text-[0.8rem]">
+            <a href="/privacy-policy" class="sm:pr-3 whitespace-nowrap hover:text-[#2563EB] transition-colors">
+              Privacy Policy
+            </a>
+            <a href="/terms-and-conditions" class="sm:border-l sm:border-[#CBD5E1] sm:px-3 whitespace-nowrap hover:text-[#2563EB] transition-colors">
+              Terms &amp; Conditions
+            </a>
+            <a href="/disclaimer" class="sm:border-l sm:border-[#CBD5E1] sm:pl-3 whitespace-nowrap hover:text-[#2563EB] transition-colors">
+              Disclaimer
+            </a>
+          </nav>
+        </div>
+      </div>
     </div>
   </Container>
 </footer>
+
+<script>
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ctaCard = document.getElementById('footer-cta-card');
+  const ctaVisual = document.getElementById('footer-cta-visual');
+
+  if (!prefersReduced && ctaCard && ctaVisual) {
+    let ticking = false;
+
+    const updateParallax = () => {
+      const rect = ctaCard.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      // Normalized progress from 0 (entering bottom) to 1 (comfortably in view)
+      const raw = (vh - rect.top) / (vh * 0.85);
+      const progress = Math.max(0, Math.min(1, raw));
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      const cardY = (1 - eased) * 22;
+      const cardScale = 0.985 + eased * 0.015;
+      const visualY = (1 - eased) * 28;
+      const visualScale = 0.95 + eased * 0.05;
+
+      // Subtle continuous counter-drift for decorative circles across full scroll window
+      const driftNorm = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - vh / 2) / vh));
+      const orbY = driftNorm * -22;
+      const orbYAlt = driftNorm * 26;
+
+      ctaCard.style.setProperty('--cta-card-y', `${cardY.toFixed(2)}px`);
+      ctaCard.style.setProperty('--cta-card-scale', cardScale.toFixed(4));
+      ctaCard.style.setProperty('--cta-orb-y', `${orbY.toFixed(2)}px`);
+      ctaCard.style.setProperty('--cta-orb-y-alt', `${orbYAlt.toFixed(2)}px`);
+      ctaVisual.style.setProperty('--cta-parallax-y', `${visualY.toFixed(2)}px`);
+      ctaVisual.style.setProperty('--cta-parallax-scale', visualScale.toFixed(4));
+
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateParallax);
+      }
+    };
+
+    updateParallax();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
+</script>
+

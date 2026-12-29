@@ -1,0 +1,144 @@
+---
+import LegalLayout, { type TocItem } from '../layouts/LegalLayout.astro';
+import { COMPANY_INFO } from '../lib/config';
+
+const toc: TocItem[] = [
+  { id: 'overview', number: '01', label: 'Scope & General Approach' },
+  { id: 'eligibility', number: '02', label: 'Refund Eligibility' },
+  { id: 'cancellation', number: '03', label: 'Cancellation Conditions' },
+  { id: 'duplicate', number: '04', label: 'Duplicate Payments' },
+  { id: 'failed', number: '05', label: 'Failed Transactions' },
+  { id: 'incorrect', number: '06', label: 'Incorrect Payments' },
+  { id: 'timelines', number: '07', label: 'Processing Timelines' },
+  { id: 'non-refundable', number: '08', label: 'Non-Refundable Fees' },
+  { id: 'status-support', number: '09', label: 'Refund Status & Support' },
+];
+---
+
+<LegalLayout
+  title="Refund & Cancellation Policy — FasstPay"
+  description="Read FasstPay's Refund and Cancellation Policy covering eligibility, duplicate or failed payments, incorrect transactions, timelines, and support procedures in India."
+  pageTitle="Refund & Cancellation Policy"
+  intro="This policy outlines how cancellation requests, duplicate or failed transactions, and potential refunds are handled for FasstPay EMI Locker-related digital services in India."
+  canonicalPath="/refund-policy"
+  lastUpdated="29 December 2026"
+  effectiveDate="[EFFECTIVE DATE]"
+  badge="Refunds & Cancellations"
+  toc={toc}
+  illustration={{
+    src: '/images/hero-refund.webp',
+    alt: 'Flat vector illustration of a payment card and wallet with a circular refund arrow, rupee coins, and checkmark',
+    width: 616,
+    height: 671,
+  }}
+>
+  <section id="overview">
+    <h2><span class="sec-num">01</span> Scope and General Approach</h2>
+    <p>
+      This Refund &amp; Cancellation Policy applies strictly to digital service payments, if any, made directly to <strong>{COMPANY_INFO.LEGAL_NAME}</strong> (&ldquo;FasstPay&rdquo;) through authorized channels in Indian Rupees (INR / ₹).
+    </p>
+    <div class="legal-callout">
+      <strong>Important Distinction:</strong> Payments made directly to an independent retailer, distributor, manufacturer, or third-party financing partner (such as device purchase prices, down payments, or EMIs collected by a third party) are governed by <strong>that third party&rsquo;s own refund and cancellation policy</strong>, not this Policy.
+    </div>
+    <p>
+      Because FasstPay is at an initial launch stage, specific commercial refund commitments remain subject to confirmation under <span class="legal-placeholder">[INSERT CONFIRMED REFUND TERMS / AGREEMENT]</span>. We do not offer unconditional or universal refunds for all transactions.
+    </p>
+  </section>
+
+  <section id="eligibility">
+    <h2><span class="sec-num">02</span> Refund Eligibility</h2>
+    <p>
+      Refund requests for fees paid directly to FasstPay (if applicable) are evaluated individually on the basis of transaction verification, service delivery status, and the written agreement applicable to your account. A refund may be considered where:
+    </p>
+    <ul>
+      <li>A verified <strong>duplicate payment</strong> was debited for the exact same order or service reference.</li>
+      <li>A payment was debited from your bank/UPI/card account, but the transaction failed to confirm and no corresponding service was activated.</li>
+      <li>An activation or service fee paid directly to FasstPay could not be fulfilled due to a verified platform-side technical failure or error attributable solely to FasstPay.</li>
+      <li>Applicable Indian law or a written commercial agreement specifically entitles you to a refund.</li>
+    </ul>
+    <p>
+      All refund approvals require verification of payment proof (transaction ID, UTR, date, amount in INR / ₹, and account details).
+    </p>
+  </section>
+
+  <section id="cancellation">
+    <h2><span class="sec-num">03</span> Cancellation Conditions</h2>
+    <p>
+      If you wish to cancel a pending digital service request or enrollment placed directly with FasstPay, you should notify our support team as early as possible before service activation or key provisioning occurs.
+    </p>
+    <ul>
+      <li><strong>Before activation:</strong> Requests submitted within <span class="legal-placeholder">[CANCELLATION WINDOW]</span> prior to provisioning may be eligible for cancellation subject to review.</li>
+      <li><strong>After activation or key transfer:</strong> Once an EMI Locker key, license, or digital enrollment has been provisioned, transferred, or activated on a device, cancellation and refund eligibility will be determined strictly under the applicable written partner/service terms (<span class="legal-placeholder">[CONFIRM POST-ACTIVATION POLICY]</span>).</li>
+      <li><strong>Product/EMI cancellations:</strong> To cancel a physical product order (e.g., smartphone, electronics, furniture) or third-party EMI agreement, please contact the relevant retailer or partner directly.</li>
+    </ul>
+  </section>
+
+  <section id="duplicate">
+    <h2><span class="sec-num">04</span> Duplicate Payments</h2>
+    <p>
+      If you believe you have been charged more than once for the same FasstPay service transaction, please email <a href={COMPANY_INFO.EMAIL_HREF}>{COMPANY_INFO.EMAIL}</a> with both transaction reference numbers, payment dates, amounts in ₹, and screenshots or bank statements confirming the debits.
+    </p>
+    <p>
+      Once we verify the duplicate settlement with the relevant payment processor or bank records, the verified excess amount will be initiated for reversal/refund to the <strong>original payment source</strong> or adjusted as mutually agreed in writing.
+    </p>
+  </section>
+
+  <section id="failed">
+    <h2><span class="sec-num">05</span> Failed Transactions</h2>
+    <p>
+      Occasionally, network interruptions or banking delays may cause an amount to be debited from your account even though a transaction appears as &ldquo;Failed&rdquo; or &ldquo;Pending&rdquo;.
+    </p>
+    <ul>
+      <li><strong>FasstPay is not currently partnered with any payment gateway provider.</strong> Where payments occur via your bank or UPI app, failed transactions are typically reversed automatically by your issuing bank or UPI network without manual intervention.</li>
+      <li>If a failed debit is not automatically reversed within your bank&rsquo;s standard reconciliation period, please share the transaction reference number (UTR / Order ID) with our support team so we can assist with tracking reconciliation.</li>
+    </ul>
+  </section>
+
+  <section id="incorrect">
+    <h2><span class="sec-num">06</span> Incorrect Payments</h2>
+    <p>
+      Users are responsible for verifying the recipient account, UPI ID, invoice amount, and reference number before authorizing any transfer. If you accidentally transfer an incorrect amount or pay the wrong reference directly to FasstPay, notify us promptly with full transaction proof.
+    </p>
+    <p>
+      While we will make reasonable efforts to review verified incorrect transfers received by FasstPay, we cannot recover payments mistakenly sent to unrelated third-party accounts, incorrect UPI IDs, or external merchants.
+    </p>
+  </section>
+
+  <section id="timelines">
+    <h2><span class="sec-num">07</span> Refund Processing Timelines</h2>
+    <p>
+      FasstPay does not publish a universal fixed refund completion guarantee because actual settlement times depend on verification, the payment processor, and your issuing bank or UPI network.
+    </p>
+    <ul>
+      <li><strong>Internal review &amp; initiation:</strong> <span class="legal-placeholder">[INSERT CONFIRMED REVIEW &amp; INITIATION TIMELINE]</span> after receiving complete verification details.</li>
+      <li><strong>Bank / Payment Gateway credit:</strong> Following initiation, the time taken for funds to reflect in your original payment method depends solely on your bank, card issuer, or UPI provider (<span class="legal-placeholder">[INDICATIVE BANK SETTLEMENT WINDOW, IF CONFIRMED]</span>).</li>
+    </ul>
+    <p>
+      All approved refunds are processed back to the original mode of payment used during the transaction, unless legal or technical constraints require an alternative verified bank transfer in INR (₹).
+    </p>
+  </section>
+
+  <section id="non-refundable">
+    <h2><span class="sec-num">08</span> Non-Refundable Fees (Where Applicable)</h2>
+    <p>
+      Unless expressly required by Applicable Law or stated otherwise in writing, the following categories may be non-refundable where applicable:
+    </p>
+    <ul>
+      <li>Digital license/activation fees or locker keys that have already been successfully issued, transferred, or consumed.</li>
+      <li>Payment gateway convenience charges, banking fees, or SMS/verification expenses retained by third-party providers.</li>
+      <li>Government taxes (such as GST) already remitted, subject to applicable statutory credit-note rules.</li>
+      <li>Any other fee explicitly identified as non-refundable prior to purchase (<span class="legal-placeholder">[LIST SPECIFIC NON-REFUNDABLE ITEMS, IF ANY]</span>).</li>
+    </ul>
+  </section>
+
+  <section id="status-support">
+    <h2><span class="sec-num">09</span> Refund Status and Support Process</h2>
+    <p>To request a refund review or check the status of an existing request:</p>
+    <ol>
+      <li>Email <a href={COMPANY_INFO.EMAIL_HREF}>{COMPANY_INFO.EMAIL}</a> or call <a href={COMPANY_INFO.PHONE_HREF}>{COMPANY_INFO.PHONE_DISPLAY}</a> during <strong>{COMPANY_INFO.SUPPORT_HOURS}</strong>.</li>
+      <li>Include your full name, registered phone number, transaction/order reference ID, payment date, amount (₹), and a brief explanation of the issue.</li>
+      <li>Attach supporting proof (payment screenshot or bank SMS/statement, masking sensitive digits like full card numbers or passwords).</li>
+      <li>Our team will review your ticket and share an update through your registered contact channel. If unresolved, you may follow up via our <a href="/contact">Contact &amp; Support</a> page.</li>
+    </ol>
+  </section>
+</LegalLayout>

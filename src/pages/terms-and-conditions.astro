@@ -1,0 +1,244 @@
+---
+import LegalLayout, { type TocItem } from '../layouts/LegalLayout.astro';
+import { COMPANY_INFO } from '../lib/config';
+
+const toc: TocItem[] = [
+  { id: 'acceptance', number: '01', label: 'Introduction & Acceptance' },
+  { id: 'definitions', number: '02', label: 'Definitions' },
+  { id: 'eligibility', number: '03', label: 'Eligibility Requirements' },
+  { id: 'registration', number: '04', label: 'Account Registration' },
+  { id: 'service-scope', number: '05', label: 'EMI Locker Services' },
+  { id: 'plans-fees', number: '06', label: 'EMI Plans & Fees' },
+  { id: 'payments', number: '07', label: 'Payments & Processing' },
+  { id: 'refunds', number: '08', label: 'Refunds & Cancellations' },
+  { id: 'obligations', number: '09', label: 'User Obligations' },
+  { id: 'third-party', number: '10', label: 'Third-Party Providers' },
+  { id: 'availability', number: '11', label: 'Service Availability' },
+  { id: 'liability', number: '12', label: 'Limitation of Liability' },
+  { id: 'indemnification', number: '13', label: 'Indemnification' },
+  { id: 'termination', number: '14', label: 'Suspension & Termination' },
+  { id: 'changes', number: '15', label: 'Changes to Terms' },
+  { id: 'governing-law', number: '16', label: 'Governing Law & Disputes' },
+  { id: 'contact', number: '17', label: 'Contact Information' },
+];
+---
+
+<LegalLayout
+  title="Terms & Conditions — FasstPay"
+  description="Read the Terms and Conditions governing access to and use of the FasstPay website and EMI Locker digital platform in India."
+  pageTitle="Terms & Conditions"
+  intro="These Terms and Conditions set out the rules, responsibilities, and limitations that apply when you browse the FasstPay website or use FasstPay EMI Locker-related digital services in India."
+  canonicalPath="/terms-and-conditions"
+  lastUpdated="29 December 2026"
+  effectiveDate="[EFFECTIVE DATE]"
+  badge="Legal"
+  toc={toc}
+  illustration={{
+    src: '/images/hero-terms.webp',
+    alt: 'Flat vector illustration of a legal agreement document being signed with a pen and protected by a checkmark shield',
+    width: 755,
+    height: 728,
+  }}
+>
+  <section id="acceptance">
+    <h2><span class="sec-num">01</span> Introduction and Acceptance of Terms</h2>
+    <p>
+      Welcome to <strong>FasstPay</strong>, operated by <strong>{COMPANY_INFO.LEGAL_NAME}</strong> (<span class="legal-placeholder">[CONFIRM LEGAL ENTITY DETAILS]</span>), hereinafter referred to as &ldquo;FasstPay&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;. These Terms and Conditions (&ldquo;Terms&rdquo;) govern your access to and use of our website, mobile application(s), and EMI Locker-related digital services (collectively, the &ldquo;Platform&rdquo;).
+    </p>
+    <p>
+      By accessing, browsing, registering on, or using any part of the Platform, you agree to be bound by these Terms, along with our <a href="/privacy-policy">Privacy Policy</a>, <a href="/refund-policy">Refund &amp; Cancellation Policy</a>, and <a href="/disclaimer">Disclaimer</a>. If you do not agree with any part of these Terms, please discontinue use of the Platform immediately.
+    </p>
+    <div class="legal-callout">
+      <strong>Platform Status Notice:</strong> FasstPay is a technology platform providing EMI Locker software and related digital workflow tools. Unless expressly stated and verified otherwise in writing, FasstPay is <strong>not</strong> a bank, Reserve Bank of India (RBI)-regulated Non-Banking Financial Company (NBFC), licensed lender, or authorized payment aggregator.
+    </div>
+  </section>
+
+  <section id="definitions">
+    <h2><span class="sec-num">02</span> Definitions</h2>
+    <p>Unless the context requires otherwise, the following terms carry these meanings throughout these Terms:</p>
+    <ul>
+      <li><strong>&ldquo;Account&rdquo;</strong> means a user, retailer, or partner profile registered to access supported features of the Platform.</li>
+      <li><strong>&ldquo;Applicable Law&rdquo;</strong> means all laws, statutes, rules, regulations, and directions applicable in the Republic of India from time to time.</li>
+      <li><strong>&ldquo;EMI Locker&rdquo;</strong> means the digital record-keeping, payment reminder, and permission-based device management software capabilities offered by FasstPay for supported enrolled purchases and devices.</li>
+      <li><strong>&ldquo;Enrolled Device&rdquo;</strong> means a compatible mobile phone or electronic device registered within an authorized EMI Locker workflow with applicable user consent and permissions.</li>
+      <li><strong>&ldquo;Partner&rdquo; or &ldquo;Retailer&rdquo;</strong> means an independent merchant, distributor, retailer, or third-party service provider participating in or utilizing FasstPay software workflows.</li>
+      <li><strong>&ldquo;User&rdquo;, &ldquo;you&rdquo;, or &ldquo;your&rdquo;</strong> means any individual or authorized business representative accessing or using the Platform.</li>
+    </ul>
+  </section>
+
+  <section id="eligibility">
+    <h2><span class="sec-num">03</span> Eligibility Requirements (India)</h2>
+    <p>To access or use FasstPay services, you must:</p>
+    <ul>
+      <li>Be a natural person residing in India who is at least <strong>18 years of age</strong> and legally competent to enter into a binding contract under the <strong>Indian Contract Act, 1872</strong> (or an authorized representative acting on behalf of a legally constituted Indian entity).</li>
+      <li>Provide accurate, truthful, and up-to-date information whenever submitting inquiries, registrations, or verification details.</li>
+      <li>Not have been previously suspended, restricted, or removed from using the Platform for breach of these Terms or Applicable Law.</li>
+    </ul>
+    <p>
+      The Platform is intended strictly for users located in India, and all monetary amounts displayed or referenced on the Platform (where applicable) are in <strong>Indian Rupees (INR / ₹)</strong>.
+    </p>
+  </section>
+
+  <section id="registration">
+    <h2><span class="sec-num">04</span> Account Registration and User Responsibilities</h2>
+    <p>
+      Certain Platform features require creating an Account through the official FasstPay application or participating partner workflow. When registering or maintaining an Account, you agree to:
+    </p>
+    <ul>
+      <li>Submit accurate, complete, and current personal, contact, or business details and promptly update them if they change.</li>
+      <li>Maintain the confidentiality of your login credentials, one-time passwords (OTPs), PINs, or access keys, and restrict unauthorized access to your device.</li>
+      <li>Accept responsibility for all activities conducted through your Account unless you have promptly notified us of suspected unauthorized access.</li>
+      <li>Immediately notify us at <a href={`mailto:${COMPANY_INFO.EMAIL}`}>{COMPANY_INFO.EMAIL}</a> if you suspect any unauthorized use, credential compromise, or security breach affecting your Account.</li>
+    </ul>
+  </section>
+
+  <section id="service-scope">
+    <h2><span class="sec-num">05</span> Description and Limitations of EMI Locker Services</h2>
+    <p>
+      FasstPay EMI Locker is designed to help organize supported purchase records, surface installment payment reminders, and enable authorized device management features on compatible enrolled devices. Depending on your app version, device operating system, enrollment configuration, and granted permissions, features may include:
+    </p>
+    <ul>
+      <li>Digital EMI Locker organization for enrolled product and schedule information.</li>
+      <li>Automated or scheduled payment reminders and notifications.</li>
+      <li>Remote device access, auto device lock, location tracking, SIM tracking, and authorized SMS lock/unlock commands on compatible configurations.</li>
+    </ul>
+    <h3>Important Limitations</h3>
+    <ul>
+      <li>Not every feature is available on every device model, operating system version, telecom carrier, or enrollment type.</li>
+      <li>Device management controls require explicit enrollment steps and system permissions; disabling permissions, factory resets, or network outages may limit functionality.</li>
+      <li><strong>No Financing Guarantee:</strong> FasstPay does not guarantee loan approval, credit limits, EMI eligibility, product availability, or specific pricing outcomes.</li>
+      <li>Interface visuals shown on the website are illustrative concepts and may differ from live application screens.</li>
+    </ul>
+  </section>
+
+  <section id="plans-fees">
+    <h2><span class="sec-num">06</span> EMI Plans, Charges, and Applicable Fees</h2>
+    <p>
+      Any EMI plan structure, tenure, down payment, interest rate, platform fee, key activation charge, late-payment charge, or applicable Goods and Services Tax (GST) is determined exclusively under the specific agreement shared with you prior to confirmation by the participating retailer, partner, or FasstPay (as applicable).
+    </p>
+    <p>
+      Specific standard fee schedules are currently <span class="legal-placeholder">[INSERT CONFIRMED FEE SCHEDULE / CHARGE STRUCTURE]</span>. We do not impose undisclosed website charges; please review all written commercial terms and invoices (in INR / ₹) carefully before enrolling in any plan or authorizing a transaction.
+    </p>
+  </section>
+
+  <section id="payments">
+    <h2><span class="sec-num">07</span> Payments and Transaction Processing</h2>
+    <p>
+      The public informational FasstPay website does not directly process online loan repayments or consumer checkout transactions. <strong>FasstPay is not currently partnered with any bank, NBFC, lender, or payment gateway provider.</strong> Where online payment functionality is introduced in the future through the official FasstPay application:
+    </p>
+    <ul>
+      <li>Any future payment gateway provider will be disclosed here once formally onboarded and verified.</li>
+      <li>Transaction success, settlement, reversals, and banking cut-off times remain subject to the policies of your bank, UPI provider, card issuer, and any applicable payment processor.</li>
+      <li>You should retain payment receipts, UTR/reference numbers, and confirmation messages for your records until your account status reflects the transaction.</li>
+    </ul>
+  </section>
+
+  <section id="refunds">
+    <h2><span class="sec-num">08</span> Refund, Cancellation, and Withdrawal Policies</h2>
+    <p>
+      Refunds, cancellations, failed transactions, duplicate charges, and withdrawal requests are governed strictly by our <a href="/refund-policy">Refund &amp; Cancellation Policy</a> and the specific terms of your agreement with the participating retailer or partner.
+    </p>
+    <p>
+      Please review the Refund &amp; Cancellation Policy before initiating any payment or enrollment. FasstPay does not offer unconditional universal refunds where services have already been delivered or consumed by third parties.
+    </p>
+  </section>
+
+  <section id="obligations">
+    <h2><span class="sec-num">09</span> User Obligations and Prohibited Activities</h2>
+    <p>You agree to use the Platform lawfully and respectfully. You must not:</p>
+    <ul>
+      <li>Violate any Applicable Law in India or use the Platform for fraudulent, deceptive, or unlawful purposes.</li>
+      <li>Provide forged identity documents, false contact details, or impersonate another individual or business.</li>
+      <li>Attempt to bypass, tamper with, disable, root/jailbreak, or reverse-engineer EMI Locker software controls, enrollment locks, or security mechanisms on an enrolled device in violation of an active agreement.</li>
+      <li>Interfere with, probe, scan, or overload the Platform&rsquo;s servers, APIs, networks, or contact forms (including automated scraping or spam submissions).</li>
+      <li>Copy, resell, redistribute, or misrepresent FasstPay branding, logos, content, or proprietary software without our prior written consent.</li>
+    </ul>
+  </section>
+
+  <section id="third-party">
+    <h2><span class="sec-num">10</span> Third-Party Service Providers and Links</h2>
+    <p>
+      <strong>FasstPay is not currently partnered with any bank, NBFC, lender, payment gateway, or third-party financial institution.</strong> The Platform may still link to or rely on standard independent infrastructure and distribution services (such as Google Play for app distribution, cloud hosting, or telecom/SMS networks).
+    </p>
+    <p>
+      FasstPay does not control and is not responsible for the independent terms, privacy practices, product warranties, hardware defects, or commercial decisions of third-party providers. Your interactions with any third party are solely between you and that third party.
+    </p>
+  </section>
+
+  <section id="availability">
+    <h2><span class="sec-num">11</span> Service Availability and Technical Interruptions</h2>
+    <p>
+      We aim to keep the Platform reliable and accessible, but we do not guarantee uninterrupted, error-free, or continuous availability at all times. Access may occasionally be delayed, paused, or restricted due to:
+    </p>
+    <ul>
+      <li>Scheduled or emergency maintenance, software updates, or security patches.</li>
+      <li>Internet, mobile data, cellular/SMS carrier, GPS, or cloud infrastructure outages outside our control.</li>
+      <li>Operating system updates or manufacturer restrictions affecting device compatibility.</li>
+    </ul>
+  </section>
+
+  <section id="liability">
+    <h2><span class="sec-num">12</span> Limitation of Liability</h2>
+    <p>
+      To the maximum extent permitted by Applicable Law, FasstPay, {COMPANY_INFO.LEGAL_NAME}, and their directors, employees, and authorized representatives shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of data, revenue, business opportunity, or profits arising out of or relating to your use of (or inability to use) the Platform.
+    </p>
+    <p>
+      Nothing in these Terms limits liability that cannot legally be excluded or limited under Indian law. Where liability is not excluded, FasstPay&rsquo;s aggregate liability shall not exceed <span class="legal-placeholder">[LIABILITY CAP — E.G., FEES PAID TO FASSTPAY IN THE PRECEDING PERIOD]</span>, subject to Applicable Law.
+    </p>
+  </section>
+
+  <section id="indemnification">
+    <h2><span class="sec-num">13</span> Indemnification</h2>
+    <p>
+      You agree to indemnify and hold harmless FasstPay, {COMPANY_INFO.LEGAL_NAME}, its officers, employees, and partners from and against reasonable claims, losses, liabilities, damages, and legal expenses arising out of: (a) your breach of these Terms; (b) your violation of Applicable Law or third-party rights; (c) misuse of an Account or enrolled device; or (d) inaccurate information supplied by you.
+    </p>
+  </section>
+
+  <section id="termination">
+    <h2><span class="sec-num">14</span> Account Suspension and Termination</h2>
+    <p>
+      We reserve the right to suspend, restrict, or terminate your access to all or part of the Platform (with notice where reasonably practicable and lawful) if we reasonably believe that:
+    </p>
+    <ul>
+      <li>You have breached these Terms, submitted false information, or engaged in prohibited or fraudulent conduct.</li>
+      <li>Continued access poses a security, legal, or regulatory risk.</li>
+      <li>We are required to do so by Applicable Law, a court order, or a competent government authority.</li>
+    </ul>
+    <p>
+      Termination of Platform access does not extinguish any legitimate payment or contractual obligations already accrued between you and any participating retailer or partner prior to termination.
+    </p>
+  </section>
+
+  <section id="changes">
+    <h2><span class="sec-num">15</span> Changes to These Terms</h2>
+    <p>
+      Because FasstPay is at an initial launch stage and continues evolving, we may update these Terms periodically to reflect new features, legal requirements, or operational practices. Any revised version will be posted on this page with an updated &ldquo;Last Updated&rdquo; date (and, where required by law, notified via appropriate channels). Continuing to use the Platform after changes take effect constitutes your acceptance of the revised Terms.
+    </p>
+  </section>
+
+  <section id="governing-law">
+    <h2><span class="sec-num">16</span> Governing Law and Jurisdiction (India)</h2>
+    <p>
+      These Terms and any disputes arising out of or relating to your use of the Platform shall be governed by and construed in accordance with the laws of the <strong>Republic of India</strong>.
+    </p>
+    <p>
+      Subject to applicable consumer protection rights under the <strong>Consumer Protection Act, 2019</strong>, courts located in <span class="legal-placeholder">[CONFIRM JURISDICTION — E.G., GAUTAM BUDDHA NAGAR, UTTAR PRADESH]</span> shall have exclusive jurisdiction over disputes arising under these Terms.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2><span class="sec-num">17</span> Contact Information</h2>
+    <p>For questions regarding these Terms, please contact us using the details below:</p>
+    <ul>
+      <li><strong>Legal Entity:</strong> {COMPANY_INFO.LEGAL_NAME} (operating FasstPay)</li>
+      <li><strong>CIN:</strong> {COMPANY_INFO.CIN} &nbsp;|&nbsp; <strong>GSTIN:</strong> <span class="legal-placeholder">[GSTIN]</span></li>
+      <li><strong>Email:</strong> <a href={COMPANY_INFO.EMAIL_HREF}>{COMPANY_INFO.EMAIL}</a></li>
+      <li><strong>Phone:</strong> <a href={COMPANY_INFO.PHONE_HREF}>{COMPANY_INFO.PHONE_DISPLAY}</a></li>
+      <li><strong>Registered Office:</strong> {COMPANY_INFO.OFFICE_ADDRESS}</li>
+      <li><strong>Support Hours:</strong> {COMPANY_INFO.SUPPORT_HOURS}</li>
+    </ul>
+    <p>
+      For formal complaints or support inquiries, please visit our <a href="/contact">Contact &amp; Support</a> page.
+    </p>
+  </section>
+</LegalLayout>
