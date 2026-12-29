@@ -104,12 +104,25 @@ export default function SmartphoneMockup({
 
           {/* App Header */}
           <div className="bg-white px-4 pb-3.5 pt-2 border-b border-[#E2E8F0]">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-[#2563EB]">
-                  FasstPay
-                </p>
-                <p className="text-sm font-bold text-[#172B4D]">EMI Locker</p>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <img
+                  src="/images/fasstpay-icon-logo.png"
+                  alt=""
+                  width={204}
+                  height={150}
+                  className="h-5 w-auto object-contain"
+                />
+                <div className="leading-none">
+                  <img
+                    src="/images/fasstpay-text-logo.png"
+                    alt="FasstPay"
+                    width={300}
+                    height={49}
+                    className="h-2.5 w-auto object-contain"
+                  />
+                  <p className="mt-1 text-[0.82rem] font-bold text-[#172B4D]">EMI Locker</p>
+                </div>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#F0FDFA] px-2.5 py-1 text-[0.65rem] font-semibold text-[#0F766E] border border-[#CCFBF1]">
                 <Lock className="h-3 w-3" />

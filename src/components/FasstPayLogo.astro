@@ -1,53 +1,63 @@
 ---
 interface Props {
-  variant?: 'default' | 'light';
-  size?: 'sm' | 'md';
+  type?: 'full' | 'icon' | 'square' | 'text';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
 }
 
-const { variant = 'default', size = 'md' } = Astro.props;
-const iconDim = size === 'sm' ? 'h-8 w-8' : 'h-9 w-9';
-const textSize = size === 'sm' ? 'text-lg' : 'text-[1.25rem]';
-const wordColor = variant === 'light' ? 'text-white' : 'text-[#17366B]';
-const accentColor = variant === 'light' ? 'text-[#38BDF8]' : 'text-[#2563EB]';
+const { type = 'full', size = 'md', class: className = '' } = Astro.props;
+
+const assetMap = {
+  full: {
+    src: '/images/fasstpay-full-logo.png',
+    width: 300,
+    height: 63,
+    sizes: {
+      sm: 'h-6 w-auto',
+      md: 'h-7 sm:h-8 w-auto',
+      lg: 'h-9 w-auto',
+    },
+  },
+  text: {
+    src: '/images/fasstpay-text-logo.png',
+    width: 300,
+    height: 49,
+    sizes: {
+      sm: 'h-4 w-auto',
+      md: 'h-5 w-auto',
+      lg: 'h-6 w-auto',
+    },
+  },
+  icon: {
+    src: '/images/fasstpay-icon-logo.png',
+    width: 204,
+    height: 150,
+    sizes: {
+      sm: 'h-6 w-auto',
+      md: 'h-8 w-auto',
+      lg: 'h-10 w-auto',
+    },
+  },
+  square: {
+    src: '/images/fasstpay-icon-square.png',
+    width: 150,
+    height: 150,
+    sizes: {
+      sm: 'h-7 w-7',
+      md: 'h-9 w-9',
+      lg: 'h-11 w-11',
+    },
+  },
+} as const;
+
+const asset = assetMap[type];
 ---
 
-<span class="inline-flex items-center gap-2.5 select-none">
-  <svg
-    class={`${iconDim} shrink-0`}
-    viewBox="0 0 40 40"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-  >
-    <rect width="40" height="40" rx="11" fill={variant === 'light' ? '#2563EB' : '#17366B'} />
-    <path
-      d="M20 6.5L10 10.9V18.8C10 25.1 14.27 30.88 20 32.8C25.73 30.88 30 25.1 30 18.8V10.9L20 6.5Z"
-      fill={variant === 'light' ? '#FFFFFF' : '#2563EB'}
-      fill-opacity={variant === 'light' ? '0.96' : '1'}
-    />
-    <path
-      d="M20 6.5L10 10.9V18.8C10 25.1 14.27 30.88 20 32.8V6.5Z"
-      fill="#38BDF8"
-      fill-opacity={variant === 'light' ? '0.16' : '0.24'}
-    />
-    <rect
-      x="15.3"
-      y="18.2"
-      width="9.4"
-      height="7.4"
-      rx="2"
-      fill={variant === 'light' ? '#17366B' : '#FFFFFF'}
-    />
-    <path
-      d="M17.3 18.2V16.2C17.3 14.7 18.51 13.5 20 13.5C21.49 13.5 22.7 14.7 22.7 16.2V18.2"
-      stroke={variant === 'light' ? '#17366B' : '#FFFFFF'}
-      stroke-width="2"
-      stroke-linecap="round"
-    />
-    <circle cx="20" cy="21.6" r="1.25" fill="#14B8A6" />
-    <path d="M20 22.4V23.9" stroke="#14B8A6" stroke-width="1.35" stroke-linecap="round" />
-  </svg>
-  <span class={`${textSize} font-bold tracking-[-0.03em] leading-none ${wordColor}`}>
-    Fasst<span class={accentColor}>Pay</span>
-  </span>
-</span>
+<img
+  src={asset.src}
+  alt="FasstPay"
+  width={asset.width}
+  height={asset.height}
+  decoding="async"
+  class={`block object-contain select-none ${asset.sizes[size]} ${className}`}
+/>

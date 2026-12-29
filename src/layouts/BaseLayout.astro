@@ -27,7 +27,7 @@ const organizationSchema = {
   name: APP_CONFIG.BRAND_NAME,
   legalName: COMPANY_INFO.LEGAL_NAME,
   url: APP_CONFIG.SITE_URL,
-  logo: new URL('/favicon.svg', APP_CONFIG.SITE_URL).toString(),
+  logo: new URL('/images/fasstpay-full-logo.png', APP_CONFIG.SITE_URL).toString(),
   email: COMPANY_INFO.EMAIL,
   telephone: '+91-95551-49590',
   address: {
@@ -50,7 +50,9 @@ const organizationSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/images/fasstpay-icon-square.png" />
+    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/fasstpay-icon-square.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Open Graph -->

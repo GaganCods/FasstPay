@@ -31,8 +31,22 @@ export default function LockerDashboardMockup() {
             <span className="h-2.5 w-2.5 rounded-full bg-[#CBD5E1]" aria-hidden="true" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#CBD5E1]" aria-hidden="true" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#CBD5E1]" aria-hidden="true" />
-            <span className="ml-2 text-xs font-semibold text-[#17366B]">
-              FasstPay EMI Locker Workspace
+            <img
+              src="/images/fasstpay-icon-logo.png"
+              alt=""
+              width={204}
+              height={150}
+              className="ml-2 h-4 w-auto object-contain"
+            />
+            <img
+              src="/images/fasstpay-text-logo.png"
+              alt="FasstPay"
+              width={300}
+              height={49}
+              className="h-2.5 w-auto object-contain"
+            />
+            <span className="text-xs font-semibold text-[#17366B]">
+              EMI Locker Workspace
             </span>
           </div>
           <span className="rounded-md bg-[#EFF6FF] px-2 py-0.5 text-[0.66rem] font-semibold text-[#2563EB] border border-[#DBEAFE]">
