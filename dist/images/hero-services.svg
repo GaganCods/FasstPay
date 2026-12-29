@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none">
+  <defs>
+    <filter id="tileShadow" x="-18%" y="-18%" width="136%" height="142%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#17366B" flood-opacity="0.11"/>
+    </filter>
+    <linearGradient id="blueTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="tealTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="navyTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#17366B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft pastel backdrop shapes -->
+  <circle cx="280" cy="222" r="162" fill="#E6F2FF" fill-opacity="0.7"/>
+  <circle cx="406" cy="128" r="64" fill="#CCFBF1" fill-opacity="0.58"/>
+  <circle cx="152" cy="312" r="54" fill="#FEF3C7" fill-opacity="0.55"/>
+
+  <!-- Subtle connector arcs -->
+  <circle cx="280" cy="222" r="126" stroke="#93C5FD" stroke-width="1.8" stroke-dasharray="6 7"/>
+  <circle cx="110" cy="148" r="5" fill="#14B8A6" fill-opacity="0.6"/>
+  <circle cx="456" cy="276" r="6" fill="#38BDF8" fill-opacity="0.7"/>
+  <circle cx="204" cy="64" r="4" fill="#FBBF24" fill-opacity="0.85"/>
+  <path d="M428 112v14M421 119h14" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.55"/>
+  <path d="M126 336v12M120 342h12" stroke="#14B8A6" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.65"/>
+
+  <!-- Tile 1: Smartphones & Gadgets (Top-Left) -->
+  <g filter="url(#tileShadow)" transform="rotate(-5 178 134)">
+    <rect x="108" y="64" width="140" height="140" rx="28" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+    <circle cx="178" cy="134" r="46" fill="#EFF6FF"/>
+    <!-- Smartphone -->
+    <rect x="152" y="94" width="52" height="80" rx="10" fill="#17366B"/>
+    <rect x="157" y="101" width="42" height="63" rx="6" fill="url(#blueTile)"/>
+    <rect x="171" y="105" width="14" height="3.5" rx="1.75" fill="#17366B" fill-opacity="0.45"/>
+    <circle cx="178" cy="168.5" r="2.5" fill="#38BDF8"/>
+    <!-- Accent glint -->
+    <rect x="164" y="118" width="28" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.85"/>
+    <rect x="164" y="130" width="20" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Tile 2: Laptops & Electronics (Top-Right) -->
+  <g filter="url(#tileShadow)" transform="rotate(4 384 134)">
+    <rect x="314" y="64" width="140" height="140" rx="28" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
+    <circle cx="384" cy="134" r="46" fill="#F0F9FF"/>
+    <!-- Laptop -->
+    <rect x="342" y="104" width="84" height="52" rx="8" fill="#17366B"/>
+    <rect x="348" y="110" width="72" height="40" rx="4" fill="#38BDF8"/>
+    <path d="M348 150L402 110H420V150H348Z" fill="#2563EB" fill-opacity="0.35"/>
+    <rect x="330" y="158" width="108" height="9" rx="4.5" fill="#CBD5E1"/>
+    <rect x="372" y="158" width="24" height="4" rx="2" fill="#94A3B8"/>
+  </g>
+
+  <!-- Tile 3: Cameras & Accessories (Bottom-Left) -->
+  <g filter="url(#tileShadow)" transform="rotate(4 178 308)">
+    <rect x="108" y="238" width="140" height="140" rx="28" fill="#FFFFFF" stroke="#99F6E4" stroke-width="2"/>
+    <circle cx="178" cy="308" r="46" fill="#F0FDFA"/>
+    <!-- Camera Body -->
+    <rect x="158" y="278" width="26" height="10" rx="4" fill="#14B8A6"/>
+    <rect x="136" y="286" width="84" height="52" rx="12" fill="url(#tealTile)"/>
+    <circle cx="178" cy="312" r="18" fill="#FFFFFF"/>
+    <circle cx="178" cy="312" r="12" fill="#17366B"/>
+    <circle cx="182" cy="307.5" r="3.2" fill="#38BDF8"/>
+    <circle cx="206" cy="296" r="3.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Tile 4: Furniture & Home (Bottom-Right) -->
+  <g filter="url(#tileShadow)" transform="rotate(-4 384 308)">
+    <rect x="314" y="238" width="140" height="140" rx="28" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="2"/>
+    <circle cx="384" cy="308" r="46" fill="#EEF2F9"/>
+    <!-- Modern Armchair -->
+    <rect x="352" y="282" width="64" height="36" rx="14" fill="url(#navyTile)"/>
+    <rect x="342" y="298" width="20" height="28" rx="9" fill="#38BDF8"/>
+    <rect x="406" y="298" width="20" height="28" rx="9" fill="#38BDF8"/>
+    <rect x="352" y="314" width="64" height="18" rx="7" fill="#17366B"/>
+    <rect x="356" y="332" width="7" height="12" rx="3.5" fill="#FBBF24"/>
+    <rect x="405" y="332" width="7" height="12" rx="3.5" fill="#FBBF24"/>
+  </g>
+
+  <!-- Central Diamond & Wallet/Card Emblem -->
+  <g filter="url(#tileShadow)">
+    <rect x="242" y="184" width="76" height="76" rx="22" transform="rotate(45 280 222)" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+    <!-- Amber/Gold minimalist card accent inside -->
+    <rect x="257" y="206" width="46" height="32" rx="7" fill="#FBBF24"/>
+    <rect x="257" y="213" width="46" height="7" fill="#17366B"/>
+    <rect x="264" y="226" width="12" height="6" rx="2" fill="#FFFFFF" fill-opacity="0.9"/>
+    <circle cx="294" cy="229" r="3.5" fill="#14B8A6"/>
+  </g>
+</svg>
